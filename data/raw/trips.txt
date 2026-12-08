@@ -1,0 +1,254 @@
+route_id,service_id,trip_id,trip_headsign,trip_short_name,direction_id,block_id,shape_id,wheelchair_accessible,trip_route_type,route_pattern_id,bikes_allowed
+Green-B,LRV223-1-Wdy-01,55713625,Boston College,,0,B800-38,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714648,Boston College,,0,B800-41,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714650,Boston College,,0,B800-4,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714651,Boston College,,0,B800-64,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714652,Boston College,,0,B800-7,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714653,Boston College,,0,B800-12,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714654,Boston College,,0,B800-47,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714655,Boston College,,0,B800-17,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714658,Boston College,,0,B800-26,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714660,Boston College,,0,B800-21,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714661,Boston College,,0,B800-30,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714662,Boston College,,0,B800-64,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714663,Boston College,,0,B800-35,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714664,Boston College,,0,B800-60,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714665,Boston College,,0,B800-41,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714668,Boston College,,0,B800-38,8000013,1,,Green-B-812-0,2
+Green-B,LRV223-1-Wdy-01,55714645,Government Center,,1,B800-17,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714646,Government Center,,1,B800-12,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714649,Government Center,,1,B800-26,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714679,Government Center,,1,B800-4,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714680,Government Center,,1,B800-7,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714682,Government Center,,1,B800-17,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714685,Government Center,,1,B800-30,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714686,Government Center,,1,B800-35,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714687,Government Center,,1,B800-38,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714688,Government Center,,1,B800-41,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714690,Government Center,,1,B800-47,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714691,Government Center,,1,B800-60,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714692,Government Center,,1,B800-64,8000012,1,,Green-B-812-1,2
+Green-B,LRV223-1-Wdy-01,55714693,Government Center,,1,B800-4,8000012,1,,Green-B-812-1,2
+Green-C,LRV223-1-Wdy-01,55714512,Cleveland Circle,,0,B800-28,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714514,Cleveland Circle,,0,B800-58,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714515,Cleveland Circle,,0,B800-62,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714517,Cleveland Circle,,0,B800-6,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714519,Cleveland Circle,,0,B800-16,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714521,Cleveland Circle,,0,B800-24,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714523,Cleveland Circle,,0,B800-31,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714524,Cleveland Circle,,0,B800-58,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714526,Cleveland Circle,,0,B800-2,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714527,Cleveland Circle,,0,B800-6,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714528,Cleveland Circle,,0,B800-11,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714530,Cleveland Circle,,0,B800-20,8000006,1,,Green-C-832-0,2
+Green-C,LRV223-1-Wdy-01,55714401,Government Center,,1,B800-11,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714402,Government Center,,1,B800-16,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714404,Government Center,,1,B800-24,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714405,Government Center,,1,B800-28,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714406,Government Center,,1,B800-31,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714407,Government Center,,1,B800-58,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714410,Government Center,,1,B800-6,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714411,Government Center,,1,B800-11,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714412,Government Center,,1,B800-16,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714413,Government Center,,1,B800-20,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714414,Government Center,,1,B800-24,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714415,Government Center,,1,B800-28,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714416,Government Center,,1,B800-31,8000005,1,,Green-C-832-1,2
+Green-C,LRV223-1-Wdy-01,55714418,Government Center,,1,B800-62,8000005,1,,Green-C-832-1,2
+Green-D,LRV223-1-Wdy-01,55713706,Riverside,,0,B800-36,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713708,Riverside,,0,B800-39,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713710,Riverside,,0,B800-42,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713712,Riverside,,0,B800-48,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713714,Riverside,,0,B800-51,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713935,Riverside,,0,B800-56,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713938,Riverside,,0,B800-55,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713942,Riverside,,0,B800-61,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713943,Riverside,,0,B800-57,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713952,Riverside,,0,B800-14,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713953,Riverside,,0,B800-42,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713954,Riverside,,0,B800-10,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713955,Riverside,,0,B800-45,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713956,Riverside,,0,B800-1,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713957,Riverside,,0,B800-19,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713958,Riverside,,0,B800-23,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713959,Riverside,,0,B800-33,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713960,Riverside,,0,B800-27,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713963,Riverside,,0,B800-36,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713964,Riverside,,0,B800-39,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713965,Riverside,,0,B800-5,8000008,1,,Green-D-855-0,2
+Green-D,LRV223-1-Wdy-01,55713723,Union Square,,1,B800-5,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713936,Union Square,,1,B800-61,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713937,Union Square,,1,B800-57,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713940,Union Square,,1,B800-1,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713941,Union Square,,1,B800-56,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713944,Union Square,,1,B800-55,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713945,Union Square,,1,B800-54,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713966,Union Square,,1,B800-45,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713967,Union Square,,1,B800-48,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713968,Union Square,,1,B800-51,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713969,Union Square,,1,B800-42,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713970,Union Square,,1,B800-36,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713971,Union Square,,1,B800-39,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713974,Union Square,,1,B800-56,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713975,Union Square,,1,B800-57,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713976,Union Square,,1,B800-61,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713977,Union Square,,1,B800-1,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713980,Union Square,,1,B800-14,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713981,Union Square,,1,B800-19,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713982,Union Square,,1,B800-23,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713983,Union Square,,1,B800-27,8000009,1,,Green-D-855-1,2
+Green-D,LRV223-1-Wdy-01,55713984,Union Square,,1,B800-33,8000009,1,,Green-D-855-1,2
+Green-E,LRV223-1-Wdy-01,55713837,Heath Street,,0,B800-37,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55713839,Heath Street,,0,B800-40,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55713841,Heath Street,,0,B800-43,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714250,Heath Street,,0,B800-49,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714251,Heath Street,,0,B800-50,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714252,Heath Street,,0,B800-52,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714253,Heath Street,,0,B800-59,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714255,Heath Street,,0,B800-3,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714256,Heath Street,,0,B800-8,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714257,Heath Street,,0,B800-13,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714258,Heath Street,,0,B800-18,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714259,Heath Street,,0,B800-22,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714260,Heath Street,,0,B800-25,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714261,Heath Street,,0,B800-29,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714262,Heath Street,,0,B800-34,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714263,Heath Street,,0,B800-37,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714265,Heath Street,,0,B800-43,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714266,Heath Street,,0,B800-46,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714267,Heath Street,,0,B800-49,8000018,1,,Green-E-886-0,2
+Green-E,LRV223-1-Wdy-01,55714122,Medford/Tufts,,1,B800-63,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714124,Medford/Tufts,,1,B800-8,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714125,Medford/Tufts,,1,B800-13,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714126,Medford/Tufts,,1,B800-18,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714127,Medford/Tufts,,1,B800-22,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714128,Medford/Tufts,,1,B800-25,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714129,Medford/Tufts,,1,B800-29,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714131,Medford/Tufts,,1,B800-37,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714132,Medford/Tufts,,1,B800-40,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714133,Medford/Tufts,,1,B800-43,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714134,Medford/Tufts,,1,B800-46,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714135,Medford/Tufts,,1,B800-49,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714136,Medford/Tufts,,1,B800-50,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714137,Medford/Tufts,,1,B800-52,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714138,Medford/Tufts,,1,B800-59,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714139,Medford/Tufts,,1,B800-63,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714140,Medford/Tufts,,1,B800-3,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714141,Medford/Tufts,,1,B800-8,8000015,1,,Green-E-886-1,2
+Green-E,LRV223-1-Wdy-01,55714142,Medford/Tufts,,1,B800-13,8000015,1,,Green-E-886-1,2
+Mattapan,LRV223-2-Wdy-01,55483910,Mattapan,,0,M899_-5,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483911,Mattapan,,0,M899_-5,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483913,Mattapan,,0,M899_-1,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483914,Mattapan,,0,M899_-1,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483917,Mattapan,,0,M899_-3,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483918,Mattapan,,0,M899_-3,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483926,Mattapan,,0,M899_-5,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483927,Mattapan,,0,M899_-3,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483928,Mattapan,,0,M899_-4,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483929,Mattapan,,0,M899_-4,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483930,Mattapan,,0,M899_-1,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483931,Mattapan,,0,M899_-1,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483932,Mattapan,,0,M899_-5,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483933,Mattapan,,0,M899_-1,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483934,Mattapan,,0,M899_-3,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483935,Mattapan,,0,M899_-3,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483965,Mattapan,,0,M899_-3,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483966,Mattapan,,0,M899_-4,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483967,Mattapan,,0,M899_-5,899_0005,1,,Mattapan-_-0,2
+Mattapan,LRV223-2-Wdy-01,55483870,Ashmont,,1,M899_-5,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483871,Ashmont,,1,M899_-1,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483872,Ashmont,,1,M899_-3,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483873,Ashmont,,1,M899_-5,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483874,Ashmont,,1,M899_-1,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483875,Ashmont,,1,M899_-3,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483876,Ashmont,,1,M899_-5,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483877,Ashmont,,1,M899_-1,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483946,Ashmont,,1,M899_-5,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483947,Ashmont,,1,M899_-1,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483948,Ashmont,,1,M899_-3,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483949,Ashmont,,1,M899_-4,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483950,Ashmont,,1,M899_-5,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483951,Ashmont,,1,M899_-1,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483952,Ashmont,,1,M899_-3,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483953,Ashmont,,1,M899_-4,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483954,Ashmont,,1,M899_-5,899_0008,1,,Mattapan-_-1,2
+Mattapan,LRV223-2-Wdy-01,55483956,Ashmont,,1,M899_-3,899_0008,1,,Mattapan-_-1,2
+Orange,RTL223-2-Wdy-01,56494336,Forest Hills,,0,O903_-7,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494337,Forest Hills,,0,O903_-8,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494338,Forest Hills,,0,O903_-9,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494339,Forest Hills,,0,O903_-10,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494340,Forest Hills,,0,O903_-1,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494341,Forest Hills,,0,O903_-2,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494342,Forest Hills,,0,O903_-3,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494343,Forest Hills,,0,O903_-4,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494345,Forest Hills,,0,O903_-6,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494346,Forest Hills,,0,O903_-7,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494347,Forest Hills,,0,O903_-8,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494348,Forest Hills,,0,O903_-9,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494349,Forest Hills,,0,O903_-10,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494350,Forest Hills,,0,O903_-1,903_0018,1,,Orange-3-0,0
+Orange,RTL223-2-Wdy-01,56494241,Oak Grove,,1,O903_-2,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494242,Oak Grove,,1,O903_-3,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494243,Oak Grove,,1,O903_-4,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494245,Oak Grove,,1,O903_-6,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494246,Oak Grove,,1,O903_-7,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494247,Oak Grove,,1,O903_-8,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494248,Oak Grove,,1,O903_-9,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494249,Oak Grove,,1,O903_-10,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494250,Oak Grove,,1,O903_-1,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494251,Oak Grove,,1,O903_-2,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494252,Oak Grove,,1,O903_-3,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494253,Oak Grove,,1,O903_-4,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494254,Oak Grove,,1,O903_-5,903_0017,1,,Orange-3-1,0
+Orange,RTL223-2-Wdy-01,56494255,Oak Grove,,1,O903_-6,903_0017,1,,Orange-3-1,0
+Blue,RTL223-1-Wdy-01,55458878,Bowdoin,,0,B946_-7,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458879,Bowdoin,,0,B946_-9,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458880,Bowdoin,,0,B946_-10,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458881,Bowdoin,,0,B946_-12,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458882,Bowdoin,,0,B946_-13,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458883,Bowdoin,,0,B946_-14,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458884,Bowdoin,,0,B946_-16,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458885,Bowdoin,,0,B946_-1,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458886,Bowdoin,,0,B946_-3,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458887,Bowdoin,,0,B946_-4,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458888,Bowdoin,,0,B946_-6,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458889,Bowdoin,,0,B946_-7,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458890,Bowdoin,,0,B946_-9,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458891,Bowdoin,,0,B946_-10,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458892,Bowdoin,,0,B946_-12,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458893,Bowdoin,,0,B946_-13,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458894,Bowdoin,,0,B946_-14,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458895,Bowdoin,,0,B946_-16,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458896,Bowdoin,,0,B946_-1,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458897,Bowdoin,,0,B946_-3,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458898,Bowdoin,,0,B946_-4,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458899,Bowdoin,,0,B946_-6,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458900,Bowdoin,,0,B946_-7,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458902,Bowdoin,,0,B946_-10,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458903,Bowdoin,,0,B946_-12,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458904,Bowdoin,,0,B946_-13,946_0013,1,,Blue-6-0,0
+Blue,RTL223-1-Wdy-01,55458751,Wonderland,,1,B946_-16,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458752,Wonderland,,1,B946_-1,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458753,Wonderland,,1,B946_-3,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458754,Wonderland,,1,B946_-4,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458755,Wonderland,,1,B946_-6,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458756,Wonderland,,1,B946_-7,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458757,Wonderland,,1,B946_-9,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458758,Wonderland,,1,B946_-10,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458759,Wonderland,,1,B946_-12,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458760,Wonderland,,1,B946_-13,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458761,Wonderland,,1,B946_-14,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458762,Wonderland,,1,B946_-16,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458763,Wonderland,,1,B946_-1,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458764,Wonderland,,1,B946_-3,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458765,Wonderland,,1,B946_-4,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458766,Wonderland,,1,B946_-6,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458767,Wonderland,,1,B946_-7,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458768,Wonderland,,1,B946_-9,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458769,Wonderland,,1,B946_-10,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458770,Wonderland,,1,B946_-12,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458771,Wonderland,,1,B946_-13,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458772,Wonderland,,1,B946_-14,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458774,Wonderland,,1,B946_-1,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458775,Wonderland,,1,B946_-3,946_0014,1,,Blue-6-1,0
+Blue,RTL223-1-Wdy-01,55458776,Wonderland,,1,B946_-4,946_0014,1,,Blue-6-1,0

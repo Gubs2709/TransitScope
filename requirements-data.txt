@@ -1,0 +1,2 @@
+# Optional: only for downloading/re-exporting upstream Parquet. Not needed by the app.
+pyarrow==18.1.0

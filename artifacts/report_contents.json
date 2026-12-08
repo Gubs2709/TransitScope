@@ -1,0 +1,24 @@
+{
+  "sections": [
+    "TransitScope",
+    "1. Executive summary",
+    "2. Business case and scope",
+    "3. Functional requirements",
+    "4. Quality targets and analytical questions",
+    "5. Data provenance and licence",
+    "6. Data dictionary and time semantics",
+    "7. Source selection and observation method",
+    "8. Modular architecture",
+    "9. Data quality and failure handling",
+    "10. Meaningful Spark processing",
+    "11. KPI formulas and denominators",
+    "12. Measured descriptive results",
+    "13. Decision rules, baseline and evaluation",
+    "14. Application and user workflow",
+    "15. Tests and operational evidence",
+    "16. Operations, privacy and responsible use",
+    "17. Conclusions, roadmap and references"
+  ],
+  "source": "scripts/build_report.py + docs + run evidence",
+  "engine": "python"
+}

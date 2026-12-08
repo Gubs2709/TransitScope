@@ -1,0 +1,38 @@
+{
+  "engine": "python",
+  "elapsed_seconds": 0.542,
+  "quality": {
+    "raw_rows": 5917,
+    "repaired_unknown_calls": 7,
+    "accepted_rows": 4703,
+    "quarantined_rows": 1221,
+    "reasons": [
+      "implausible delay",
+      "unknown trip/stop"
+    ],
+    "reason_counts": {
+      "implausible delay": 7,
+      "unknown trip/stop": 1214
+    }
+  },
+  "summary": {
+    "scheduled_trips": 253,
+    "observed_calls": 2927,
+    "on_time_pct": 27.331738981892723,
+    "median_delay_seconds": -37.0,
+    "p90_delay_seconds": 1696.2000000000003,
+    "headway_cv": 0.6174424854820768,
+    "missed_trip_pct": null,
+    "completion_pct": 30.039525691699605,
+    "observed_stop_coverage_pct": 98.64253393665159,
+    "unknown_call_pct": 37.76312991707421,
+    "service_supply_proxy": 253,
+    "mean_delay_seconds": 190.15920737956952,
+    "late_call_pct": 25.00854116843184,
+    "early_call_pct": 47.65971984967543,
+    "median_scheduled_headway_seconds": 480.0
+  },
+  "generated_at": "2026-12-08T14:20:52.321424+00:00",
+  "source": "MassDOT / MBTA LAMP agency-published historical GTFS-RT archive sample",
+  "spark_verified": false
+}

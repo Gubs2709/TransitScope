@@ -1,0 +1,2 @@
+# Optional browser verification, used by CI. Not required to use the dashboard.
+playwright==1.49.1

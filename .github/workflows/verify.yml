@@ -1,0 +1,58 @@
+name: Verify project
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      SPARK_LOCAL_IP: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q --junitxml=artifacts/tests.xml
+      - run: python -m mobility.pipeline --engine spark
+      - name: Real HTTP smoke test
+        run: |
+          python -m mobility.server > /tmp/transitscope-server.log 2>&1 &
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS http://127.0.0.1:8501/api/health; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8501/ > /tmp/dashboard.html
+          curl -fsS 'http://127.0.0.1:8501/api/dashboard?route=Blue' > /tmp/dashboard.json
+          python -c "import json; d=json.load(open('/tmp/dashboard.json')); assert d['summary']['scheduled_trips']==51; assert d['engine']=='spark'"
+      - name: Browser acceptance and real screenshots
+        run: |
+          python -m pip install -r requirements-ui.txt
+          python -m playwright install --with-deps chromium
+          python scripts/browser_check.py
+      - run: python scripts/build_report.py
+      - run: python scripts/build_zip.py
+      - name: Record successful submission evidence
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/TransitScope_Report.pdf artifacts/run_evidence.json artifacts/tests.xml artifacts/report_contents.json artifacts/screenshots
+          git add -f dist/TransitScope_Group3_Submission.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Record verified Spark and browser submission evidence"
+            git push
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: submission-evidence
+          path: |
+            artifacts/
+            dist/TransitScope_Group3_Submission.zip
+            data/curated/route_hour.csv
+            data/curated/spark_plan.txt

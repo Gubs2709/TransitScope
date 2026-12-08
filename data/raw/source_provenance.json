@@ -1,0 +1,74 @@
+{
+  "repository": "https://github.com/mbta/lamp",
+  "commit": "88a4ad2bf79b23b1f951eb9921f91edd16937758",
+  "upstream": {
+    "repository": "mbta/lamp",
+    "commit": "88a4ad2bf79b23b1f951eb9921f91edd16937758",
+    "archive_rows": 326267,
+    "selection": "Rail routes Blue, Green-B, Green-C, Green-D, Green-E, Mattapan, Orange, Red; service date 20230508. Unique vehicle states across hourly snapshots; exact archived schedule matches only.",
+    "files": [
+      {
+        "path": "tests/test_files/SPRINGBOARD/CALENDAR/timestamp=1682375024/f18c9f5747194660a793cf0cd6f9df90-0.parquet",
+        "git_blob_sha": "1972ccfa29ecda51a82efa2584e6cdbe3b123220",
+        "size": 5491,
+        "url": "https://raw.githubusercontent.com/mbta/lamp/88a4ad2bf79b23b1f951eb9921f91edd16937758/tests/test_files/SPRINGBOARD/CALENDAR/timestamp=1682375024/f18c9f5747194660a793cf0cd6f9df90-0.parquet"
+      },
+      {
+        "path": "tests/test_files/SPRINGBOARD/CALENDAR_DATES/timestamp=1682375024/7c0b0da47e284237a7b50df57e3ef33c-0.parquet",
+        "git_blob_sha": "ced150ba23092264e8f868ab58b15761c371fc4d",
+        "size": 2421,
+        "url": "https://raw.githubusercontent.com/mbta/lamp/88a4ad2bf79b23b1f951eb9921f91edd16937758/tests/test_files/SPRINGBOARD/CALENDAR_DATES/timestamp=1682375024/7c0b0da47e284237a7b50df57e3ef33c-0.parquet"
+      },
+      {
+        "path": "tests/test_files/SPRINGBOARD/ROUTES/timestamp=1682375024/b4e038eb63da41fcb66eed81548f664a-0.parquet",
+        "git_blob_sha": "a7af943866aa8adfdb40dc123092d9eb70358740",
+        "size": 16249,
+        "url": "https://raw.githubusercontent.com/mbta/lamp/88a4ad2bf79b23b1f951eb9921f91edd16937758/tests/test_files/SPRINGBOARD/ROUTES/timestamp=1682375024/b4e038eb63da41fcb66eed81548f664a-0.parquet"
+      },
+      {
+        "path": "tests/test_files/SPRINGBOARD/RT_VEHICLE_POSITIONS/year=2023/month=5/day=8/hour=12/1613b49e4fa1459eabe9c83553ef1045-0.parquet",
+        "git_blob_sha": "b30bcc9db78e6ad48eef0e30ffc6e55b4a722d08",
+        "size": 518836,
+        "url": "https://raw.githubusercontent.com/mbta/lamp/88a4ad2bf79b23b1f951eb9921f91edd16937758/tests/test_files/SPRINGBOARD/RT_VEHICLE_POSITIONS/year=2023/month=5/day=8/hour=12/1613b49e4fa1459eabe9c83553ef1045-0.parquet"
+      },
+      {
+        "path": "tests/test_files/SPRINGBOARD/RT_VEHICLE_POSITIONS/year=2023/month=5/day=8/hour=13/9a1bb1c5269042a284b2ed57b4dfebb9-0.parquet",
+        "git_blob_sha": "8493018c708fc48acd68e0ff11f4a691f99618c6",
+        "size": 566990,
+        "url": "https://raw.githubusercontent.com/mbta/lamp/88a4ad2bf79b23b1f951eb9921f91edd16937758/tests/test_files/SPRINGBOARD/RT_VEHICLE_POSITIONS/year=2023/month=5/day=8/hour=13/9a1bb1c5269042a284b2ed57b4dfebb9-0.parquet"
+      },
+      {
+        "path": "tests/test_files/SPRINGBOARD/STOPS/timestamp=1682375024/920a42ad1b5e4ef0942c7a1bc2ef2fea-0.parquet",
+        "git_blob_sha": "b398841734542f810f4ef6f9bc730130cd6d1c58",
+        "size": 536963,
+        "url": "https://raw.githubusercontent.com/mbta/lamp/88a4ad2bf79b23b1f951eb9921f91edd16937758/tests/test_files/SPRINGBOARD/STOPS/timestamp=1682375024/920a42ad1b5e4ef0942c7a1bc2ef2fea-0.parquet"
+      },
+      {
+        "path": "tests/test_files/SPRINGBOARD/STOP_TIMES/timestamp=1682375024/88c016320de440789357f14df6399d4c-0.parquet",
+        "git_blob_sha": "4afeb902f19186d84fde5d39a418410a08064bce",
+        "size": 8238240,
+        "url": "https://raw.githubusercontent.com/mbta/lamp/88a4ad2bf79b23b1f951eb9921f91edd16937758/tests/test_files/SPRINGBOARD/STOP_TIMES/timestamp=1682375024/88c016320de440789357f14df6399d4c-0.parquet"
+      },
+      {
+        "path": "tests/test_files/SPRINGBOARD/TRIPS/timestamp=1682375024/cdca1ec8575c4705bb93bc76244c1a86-0.parquet",
+        "git_blob_sha": "34686fded642d150ff5ea0acbd1dd949074ff679",
+        "size": 614636,
+        "url": "https://raw.githubusercontent.com/mbta/lamp/88a4ad2bf79b23b1f951eb9921f91edd16937758/tests/test_files/SPRINGBOARD/TRIPS/timestamp=1682375024/cdca1ec8575c4705bb93bc76244c1a86-0.parquet"
+      }
+    ]
+  },
+  "export_hashes": {
+    "calendar.csv": "e1f1dd2e187be34d0f4b497d0c0c5dcad5503bc215fe0519331a8036391b8dfc",
+    "calendar_dates.csv": "dd0735c968d08c967a5f3bd643e1f3116ee90b3a2fbbd026cc0e45f687ac0394",
+    "routes.csv": "04f3792dddc59366f683838b84c0f5456fab4e6fccbf98cf17ea9af34c57ab56",
+    "stop_times.csv": "ee6c2f3d955d4a9f3f5ace4df477bc1c2948e07ee352c085bf3c57f0456203c2",
+    "stops.csv": "e901727153045f35ce2e77b9533c985e4261babbbb99494995c100e2509bf51c",
+    "trips.csv": "ce9812d881e4c47e775bc83e479699e373e0b6340e6917ecebddf3704af0931a",
+    "vehicle_positions.csv": "31aae418fd335dc4ed709fdf1f5606a5fc7cbfaf2bca718dc0068aeeb2990a34"
+  },
+  "captured_vehicle_rows": 30529,
+  "captured_trip_ids": 393,
+  "matched_schedule_trips": 253,
+  "unmatched_stop_events": 1214,
+  "method": "Earliest STOPPED_AT timestamp per service_date/trip_id/stop_id; exact archived GTFS and active-calendar join; unknown for absent stop detections."
+}

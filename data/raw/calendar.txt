@@ -1,0 +1,5 @@
+service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date
+LRV223-1-Wdy-01,1,1,1,1,1,0,0,20230418,20230630
+LRV223-2-Wdy-01,1,1,1,1,1,0,0,20230417,20230630
+RTL223-1-Wdy-01,1,1,1,1,1,0,0,20230505,20230630
+RTL223-2-Wdy-01,1,1,1,1,1,0,0,20230417,20230630

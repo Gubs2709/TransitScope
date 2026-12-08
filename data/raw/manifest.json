@@ -1,0 +1,28 @@
+{
+  "source_kind": "mbta_lamp_historical_extract",
+  "source": "MassDOT / MBTA LAMP agency-published historical GTFS-RT archive sample",
+  "provenance": "MBTA historical extract \u2014 selected trips, 8 May 2023; not network-wide service metrics",
+  "source_url": "https://github.com/mbta/lamp",
+  "source_commit": "88a4ad2bf79b23b1f951eb9921f91edd16937758",
+  "licence": "https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf",
+  "attribution": "Data provided by MassDOT / MBTA. Independent student application; no agency endorsement or affiliation.",
+  "source_limitation": "Two hourly GTFS-RT archive partitions published in the agency repository test files. Selection, capture-window censoring and schedule-version mismatches limit representativeness; not a network performance survey.",
+  "service_dates": [
+    "2023-05-08"
+  ],
+  "days": 1,
+  "timezone": "America/New_York",
+  "coordinate_system": "WGS84 EPSG:4326",
+  "cancellation_labels_available": false,
+  "expected_calls": 4703,
+  "hashes": {
+    "calendar.txt": "2e3a6a007227bdef9e405625e12a2ca6a3c3bd3a66f149b0f956d0b5b35219e4",
+    "calendar_dates.txt": "f78104aefc4d1fc205d20d6fed840aec5bebf0629c8559700bd37ee74eb15a6b",
+    "observations.csv": "324293772204622898d1d2a4585b74ac6a5041a68063d3928ae22155e5090b19",
+    "routes.txt": "bcbdb52a8733ad0def3f014c38d6af7e13ab731e0949e46fa9c1e5ebf5825b4c",
+    "source_provenance.json": "1e57afee6453da3b6cc14422ce8a870df450cdb4e235a8b62475fc5b9cd840fc",
+    "stop_times.txt": "1f8075473a75e7c040fee3f37451a6c749273d168b73ce62b6442d090269d3b0",
+    "stops.txt": "09854221938caf445f85c9aac876d55352f6570c78e130d85e7dae56ddcc5047",
+    "trips.txt": "ce9812d881e4c47e775bc83e479699e373e0b6340e6917ecebddf3704af0931a"
+  }
+}
