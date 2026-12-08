@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.tmp
+.env
+*.log
+spark-warehouse/
+metastore_db/
+derby.log
+data/cleaned/
+data/curated/
+artifacts/spark_metrics.json
+artifacts/spark_plan.txt
+*.pdf:Zone.Identifier
+dist/
+data/synthetic-raw-backup/
