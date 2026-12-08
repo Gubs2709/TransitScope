@@ -10,25 +10,27 @@ Implemented means source/documents exist. Verified means execution evidence exis
 | GTFS combined with movements | Real archived routes/stops/trips/stop_times/calendar and recorded vehicle states; exact active-service joins verified |
 | Raw → cleaned → curated pipeline | Immutable source/raw, cleaned calls/quarantine, grouped outputs and atomic UI snapshot; Python path verified |
 | Timestamp, route ID, sequence, coordinates, missing calls | Validations and variable-length schedule tests; unmatched payloads quarantined, unknown calls preserved |
-| Meaningful Spark | Typed ingestion, direction/origin/day lag window, join, SQL, Parquet and reference parity; local sandbox blocks execution; CI/laptop verification required |
-| At least 8 KPIs and 5 questions | 12 displayed cards, defined additional metrics and six analytical questions; reference calculations verified |
+| Meaningful Spark | Typed ingestion, direction/origin/day lag window, join, SQL, Parquet and reference parity; verified in GitHub Actions run 48085338944; local sandbox remains socket-restricted |
+| At least 8 KPIs and 5 questions | 13 displayed cards, defined additional metrics and six analytical questions; reference calculations verified |
 | Baseline and ML/decision component | Editable baseline/proposal fleet and wait arithmetic; rules justified by short censored sample; tested |
-| Map/dashboard, ranking, hotspots, route/time filters | Local UI, route/direction/date/hour filters, stop coordinates and temporal charts; handlers verified, real browser checks in CI |
+| Map/dashboard, ranking, hotspots, route/time filters | Local UI, route/direction/date/hour filters, stop coordinates and temporal charts; handlers, real HTTP and automated browser checks verified in CI; manual user acceptance remains a team action |
 | Schedule scenario comparison | Integer fleet feasibility and waiting assumptions; tested feasible/infeasible cases |
 | No passenger inference or official city fabrication | Source/scenario labels, unavailable cancellation rate, independent-app attribution and documented limits |
 | Coordinate system and map/missing-data limitations | WGS84, service timezone, no invented track geometry; DATASET_CARD.md and UI |
-| Unit, data-quality and pipeline-to-UI integration tests | tests/test_project.py; 16 passed, 2 explicit Spark skips locally; full suite configured in CI |
+| Unit, data-quality and pipeline-to-UI integration tests | tests/test_project.py; 16 passed, 2 explicit Spark skips locally; 18 tests passed in CI, including both Spark paths |
 | User acceptance scenarios | ACCEPTANCE.md and optional browser_check.py; team sign-off pending |
 | Architecture, runbook, privacy, failure modes, cost/roadmap | RUNBOOK.md, ENGINEERING.md and native report diagram; implemented |
 | Reproducible local setup and dependencies | README, pinned requirements, included source exports and reacquisition script |
 | Git repository | https://github.com/JayaDatla/bigdataese ; code/evidence publication tracked by actual commits |
 | 15–20 page report | artifacts/TransitScope_Report.pdf; data-bound generation, page count checked |
-| Actual UI screenshots | Optional browser check creates screenshots; included only after an actual browser run |
+| Actual UI screenshots | Optional browser check creates screenshots; five actual captures included from successful CI browser run |
 | 5–8 minute video | DEMO_SCRIPT.md supplies approximately 6:45 narration and commands; recording remains team task |
 | Live demonstration / individual viva | Commands, reading order and prompts supplied; team presentation/understanding pending |
 | Four responsibility areas and individual contributions | Areas named in proposal; assignments intentionally deferred by user |
 | Proposal gate | Prepared for instructor review; retrospective approval not claimed |
 | AI disclosure | AI_DISCLOSURE.md; source data is not AI-generated, code/documentation assistance disclosed |
+
+External verification: https://github.com/JayaDatla/bigdataese/actions/runs/48085338944 — full Spark pipeline, 18 tests, HTTP and browser checks succeeded. See artifacts/VERIFICATION.md.
 
 ## Rubric mapping
 

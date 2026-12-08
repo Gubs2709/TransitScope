@@ -1,5 +1,7 @@
 # User acceptance
 
+Automated browser scenarios and five screenshots passed in GitHub Actions run 48085338944. All 18 tests and the full Spark/HTTP path also passed. Manual team acceptance and instructor sign-off are separate.
+
 Automatic tests exercise transformations, raw failure recovery, direct source timestamp traceability, rules and pipeline-to-handler integration. Missing PySpark causes explicit skips. Browser/network checks require a socket-enabled runtime; CI is configured to run them. Actual user sign-off is still a team action.
 
 | Scenario | Steps | Expected |

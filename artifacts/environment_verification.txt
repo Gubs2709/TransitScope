@@ -16,3 +16,9 @@ GitHub write access was repaired by the user; initialization commit succeeded.
 GitHub CI is configured for full Spark parity, real HTTP/browser captures and report/ZIP.
 Consult the actual CI run and its generated evidence for external execution status.
 Team tasks remain: proposal approval, contribution allocation, manual acceptance, video/viva.
+
+External verification completed successfully:
+https://github.com/JayaDatla/bigdataese/actions/runs/48085338944
+18 tests passed with PySpark 3.5.3 / Java 17; full Spark pipeline and Parquet/parity
+passed; real HTTP and Chromium browser acceptance passed; five screenshots captured.
+The report and ZIP were rebuilt in that runtime and retrieved for local delivery.
