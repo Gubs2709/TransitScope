@@ -17,7 +17,7 @@ Implemented means source/documents exist. Verified means execution evidence exis
 | Schedule scenario comparison | Integer fleet feasibility and waiting assumptions; tested feasible/infeasible cases |
 | No passenger inference or official city fabrication | Source/scenario labels, unavailable cancellation rate, independent-app attribution and documented limits |
 | Coordinate system and map/missing-data limitations | WGS84, service timezone, no invented track geometry; DATASET_CARD.md and UI |
-| Unit, data-quality and pipeline-to-UI integration tests | tests/test_project.py; 15 passed, 2 explicit Spark skips locally; full suite configured in CI |
+| Unit, data-quality and pipeline-to-UI integration tests | tests/test_project.py; 16 passed, 2 explicit Spark skips locally; full suite configured in CI |
 | User acceptance scenarios | ACCEPTANCE.md and optional browser_check.py; team sign-off pending |
 | Architecture, runbook, privacy, failure modes, cost/roadmap | RUNBOOK.md, ENGINEERING.md and native report diagram; implemented |
 | Reproducible local setup and dependencies | README, pinned requirements, included source exports and reacquisition script |

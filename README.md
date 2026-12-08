@@ -79,6 +79,6 @@ python -m mobility.import_mbta --source /tmp/mbta-exports --output /tmp/mbta-reb
 
 For optional browser checks, start the server in another terminal, install `requirements-ui.txt`, run `python -m playwright install chromium`, then `python scripts/browser_check.py`. Regenerate the report afterward to include actual screenshots. GitHub Actions runs tests, Spark, HTTP/browser checks and report generation; download its `submission-evidence` artifact for the latest outputs.
 
-Local sandbox verification: **15 tests passed, two Spark tests skipped**. The sandbox denies listening sockets and Spark's Java gateway; actual Spark/browser results must come from an unrestricted laptop or CI. See [the submission checklist](docs/CHECKLIST.md). The report generation reads evidence rather than inventing success.
+Local sandbox verification: **16 tests passed, two Spark tests skipped**. The sandbox denies listening sockets and Spark's Java gateway; actual Spark/browser results must come from an unrestricted laptop or CI. See [the submission checklist](docs/CHECKLIST.md). The report generation reads evidence rather than inventing success.
 
 Team: MUGUNTHAN T; DATLA JAYA SURYA VARMA; DARSHAN PREMRAJ; FAUSTENA S; VISHWA KARTHICK S. Individual assignments/contributions, instructor approval, video recording and viva remain team actions. AI assistance is disclosed in `docs/AI_DISCLOSURE.md`. The roughly 6:45 video narration and exact commands are in **`docs/DEMO_SCRIPT.md`**.

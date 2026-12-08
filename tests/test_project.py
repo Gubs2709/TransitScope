@@ -216,3 +216,10 @@ def test_real_spark_parity(real_dataset):
     root,s,_=real_dataset
     actual=run(root,engine='spark',artifacts=root/'spark-evidence')
     assert actual['summary']==s['summary']
+
+
+def test_bundled_raw_integrity():
+    from mobility.config import DATA
+    rows,rejected,routes,stops=validate(DATA/'raw')
+    assert len(rows)==4703
+    assert len(rejected)==1221

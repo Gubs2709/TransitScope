@@ -17,6 +17,7 @@ def run(root=DATA, engine='python', artifacts=ARTIFACTS):
     artifacts.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s',
                         handlers=[logging.FileHandler(artifacts/'pipeline.log'), logging.StreamHandler()], force=True)
+    logging.getLogger('py4j').setLevel(logging.WARNING)
     try:
         logging.info('Validating immutable raw input')
         manifest = json.loads((root/'raw'/'manifest.json').read_text())

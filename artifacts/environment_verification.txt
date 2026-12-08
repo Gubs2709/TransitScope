@@ -7,7 +7,7 @@ Cleaned grid: 4,703 calls; trusted observed calls: 2,927.
 Unmatched detections quarantined: 1,214; invalid arrival payloads quarantined: 7.
 The seven invalid arrivals remain in the scheduled grid as unknown; counts overlap.
 No actual arrivals are generated. Synthetic fixtures are isolated to tests/exercises.
-Tests: 15 passed, 2 Spark tests explicitly skipped in the default local environment.
+Tests: 16 passed, 2 Spark tests explicitly skipped in the default local environment.
 JavaScript syntax and Python compilation checked. Report generated and 18 pages checked.
 Local sockets are prohibited: neither HTTP listening nor Spark's Java gateway can start.
 Cached Spark 3.5.5 startup also failed with SocketException: Operation not permitted.

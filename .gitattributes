@@ -1,0 +1,6 @@
+# Preserve exact bytes of checksummed source/raw exports across platforms.
+data/raw/** -text
+data/source/** -text
+*.pdf -text
+*.png -text
+*.zip -text
