@@ -14,11 +14,11 @@
     "11. KPI formulas and denominators",
     "12. Measured descriptive results",
     "13. Decision rules, baseline and evaluation",
-    "14. Application and user workflow",
+    "14. Application and actual browser capture",
     "15. Tests and operational evidence",
     "16. Operations, privacy and responsible use",
     "17. Conclusions, roadmap and references"
   ],
   "source": "scripts/build_report.py + docs + run evidence",
-  "engine": "python"
+  "engine": "spark"
 }
