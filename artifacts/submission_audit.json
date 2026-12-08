@@ -1,7 +1,7 @@
 {
-  "audited_at": "2026-12-08T14:59:47.533486+00:00",
+  "audited_at": "2026-12-08T15:02:41.677158+00:00",
   "scope": "Artifact integrity and executable contracts, not instructor or user acceptance certification",
-  "require_spark": false,
+  "require_spark": true,
   "checks": [
     {
       "name": "Deliverable files and teammate handoff",
@@ -46,7 +46,7 @@
     {
       "name": "Meaningful Spark workload and execution artifacts",
       "status": "PASS",
-      "detail": "Recorded engine=spark, spark_verified=True; use --require-spark after a fresh Spark run to check runtime files"
+      "detail": "Explicit Spark evidence, query plan, aggregate output and regenerated partitioned Parquet present"
     },
     {
       "name": "Report length and screenshot artifacts",
