@@ -32,6 +32,24 @@ Implemented means source/documents exist. Verified means execution evidence exis
 
 External verification: https://github.com/JayaDatla/bigdataese/actions/runs/48085338944 — full Spark pipeline, 18 tests, HTTP and browser checks succeeded. See artifacts/VERIFICATION.md.
 
+## Executable handoff audit
+
+Run from a fresh clone after the full Spark pipeline and test commands in [TEAMMATE_GUIDE.md](../TEAMMATE_GUIDE.md):
+
+```bash
+python scripts/audit_submission.py --require-spark
+```
+
+The audit checks 11 technical groups: deliverable files; requirement/question counts; source checksums and licences; raw validation/quality; computed KPIs; baseline/rules arithmetic; current UI snapshot; test XML; regenerated Spark files; report length/screenshots; and operations/teammate instructions. It writes `artifacts/submission_audit.json` and exits nonzero on technical failure. Source identity and counts, not merely file existence, are checked where applicable.
+
+The local artifact audit passed all 11 groups. The strict CI audit reruns after Spark, tests and actual browser checks on a clean checkout. A passing audit **does not** approve the proposal or count the script as a recorded video. The following five team tasks remain:
+
+- Instructor approval of the proposal, historical dataset scope and justified rules component.
+- Allocate the four responsibility areas and record actual individual contributions.
+- Complete manual acceptance and rehearse on the presentation laptop.
+- Record and submit the 5–8 minute video.
+- Deliver the live demonstration and prepare every member for individual viva.
+
 ## Rubric mapping
 
 | Marks | Dimension | Evidence |

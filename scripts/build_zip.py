@@ -5,7 +5,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT/'dist'/'TransitScope_Group3_Submission.zip'
 DIRS = ['mobility','web','tests','docs','scripts','data/raw','data/source/mbta','.github','artifacts']
-FILES = ['README.md','requirements.txt','requirements-data.txt','requirements-ui.txt','.gitignore','.gitattributes','LICENSE','start_windows.bat']
+FILES = ['README.md','TEAMMATE_GUIDE.md','requirements.txt','requirements-data.txt','requirements-ui.txt','.gitignore','.gitattributes','LICENSE','start_windows.bat']
 
 
 def main():

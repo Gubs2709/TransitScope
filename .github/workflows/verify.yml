@@ -35,13 +35,15 @@ jobs:
           python -m playwright install --with-deps chromium
           python scripts/browser_check.py
       - run: python scripts/build_report.py
+      - name: Audit submission from fresh checkout
+        run: python scripts/audit_submission.py --require-spark
       - run: python scripts/build_zip.py
       - name: Record successful submission evidence
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add artifacts/TransitScope_Report.pdf artifacts/run_evidence.json artifacts/tests.xml artifacts/report_contents.json artifacts/screenshots
+          git add artifacts/TransitScope_Report.pdf artifacts/run_evidence.json artifacts/tests.xml artifacts/report_contents.json artifacts/submission_audit.json artifacts/screenshots
           git add -f dist/TransitScope_Group3_Submission.zip
           if ! git diff --cached --quiet; then
             git commit -m "Record verified Spark and browser submission evidence"

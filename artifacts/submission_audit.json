@@ -1,0 +1,72 @@
+{
+  "audited_at": "2026-12-08T14:59:47.533486+00:00",
+  "scope": "Artifact integrity and executable contracts, not instructor or user acceptance certification",
+  "require_spark": false,
+  "checks": [
+    {
+      "name": "Deliverable files and teammate handoff",
+      "status": "PASS",
+      "detail": "27 required code, setup and documentation files present"
+    },
+    {
+      "name": "Requirements and analytical questions",
+      "status": "PASS",
+      "detail": "9 functional, 6 non-functional requirements; 6 analytical questions"
+    },
+    {
+      "name": "Real-data provenance and preserved source exports",
+      "status": "PASS",
+      "detail": "Source CSV hashes match; eight upstream URLs/blob identities, licence, timezone and attribution retained"
+    },
+    {
+      "name": "Raw integrity, schedule joins, quality and KPI recomputation",
+      "status": "PASS",
+      "detail": "Raw hashes valid; 253 trips, 4,703 calls, 2,927 observed calls; 1,221 quarantined payloads with seven retained unknown calls"
+    },
+    {
+      "name": "Business KPIs and documented denominators",
+      "status": "PASS",
+      "detail": "11 computable core metrics, >=8 required; absent cancellation labels explicitly unavailable"
+    },
+    {
+      "name": "Justified rules component and baseline",
+      "status": "PASS",
+      "detail": "20\u219215 minute baseline/proposal comparison, integer fleet constraint and feasible/infeasible outcomes verified"
+    },
+    {
+      "name": "Pipeline-to-UI snapshot contract",
+      "status": "PASS",
+      "detail": "Current dashboard snapshot matches fresh raw-data calculations and source labels"
+    },
+    {
+      "name": "Unit, quality and integration-test evidence",
+      "status": "PASS",
+      "detail": "18 passed, 0 skipped, 0 failed in supplied test XML; inspect runtime provenance in VERIFICATION.md"
+    },
+    {
+      "name": "Meaningful Spark workload and execution artifacts",
+      "status": "PASS",
+      "detail": "Recorded engine=spark, spark_verified=True; use --require-spark after a fresh Spark run to check runtime files"
+    },
+    {
+      "name": "Report length and screenshot artifacts",
+      "status": "PASS",
+      "detail": "18 report pages, 5 actual screenshot files; browser provenance recorded separately"
+    },
+    {
+      "name": "Operations, responsible use and teammate guide",
+      "status": "PASS",
+      "detail": "Architecture, operations, limitations, disclosure, clone setup and timed demo narration present"
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "team_tasks_pending": [
+    "Instructor proposal/dataset and rules-component approval; no retrospective approval claimed.",
+    "Allocate four responsibility areas among five members and record actual individual contributions.",
+    "Each teammate completes manual acceptance and practises the run commands on their laptop.",
+    "Record and submit the 5\u20138 minute video; the script is supplied, the video is not recorded.",
+    "Complete the live demonstration and individual viva; all members must understand the code."
+  ],
+  "status": "TECHNICAL_CHECKS_PASSED_TEAM_TASKS_PENDING"
+}

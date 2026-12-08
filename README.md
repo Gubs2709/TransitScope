@@ -2,6 +2,8 @@
 
 **Group 3 · Big Data Analytics ESE · Project 3**
 
+**Teammates: start with [TEAMMATE_GUIDE.md](TEAMMATE_GUIDE.md) for clone-to-demo commands, Windows/WSL setup, troubleshooting and the complete timed narration.**
+
 A local operations-planner application combining **MassDOT / MBTA archived GTFS schedules and GTFS-Realtime vehicle positions**. Inspect route/direction reliability, stop hotspots, telemetry gaps and headway/fleet scenarios. The default data is externally sourced historical data; the synthetic generator is isolated to tests and optional exercises.
 
 ## Run offline
@@ -28,6 +30,7 @@ java -version
 python -m mobility.pipeline --engine spark
 python -m pytest -q --junitxml=artifacts/tests.xml
 python scripts/build_report.py
+python scripts/audit_submission.py --require-spark
 python -m mobility.server
 ```
 

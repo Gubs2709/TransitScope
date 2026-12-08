@@ -1,5 +1,7 @@
 # Demo script — approximately 6 minutes 45 seconds
 
+For a fresh clone, follow [the teammate guide](../TEAMMATE_GUIDE.md) first; it includes this narration and full platform-specific setup.
+
 ## Prepare before recording
 
 Extract TransitScope or clone the repository. From the project root, with Python 3.10/3.11 and Java 11/17 installed:
