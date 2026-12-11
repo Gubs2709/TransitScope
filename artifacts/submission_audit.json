@@ -1,5 +1,5 @@
 {
-  "audited_at": "2026-12-11T07:18:31.570666+00:00",
+  "audited_at": "2026-12-11T15:26:25.810685+00:00",
   "scope": "Artifact integrity and executable contracts, not instructor or user acceptance certification",
   "require_spark": true,
   "checks": [
@@ -16,12 +16,12 @@
     {
       "name": "Real-data provenance and preserved source exports",
       "status": "PASS",
-      "detail": "Source CSV hashes match; eight upstream URLs/blob identities, licence, timezone and attribution retained"
+      "detail": "Seven checksummed daily files, three applicable GTFS archives, original licence and timezone retained"
     },
     {
       "name": "Raw integrity, schedule joins, quality and KPI recomputation",
       "status": "PASS",
-      "detail": "Raw hashes valid; 253 trips, 4,703 calls, 2,927 observed calls; 1,221 quarantined payloads with seven retained unknown calls"
+      "detail": "Seven dates, 10,556 exact matched trips, 189,859 calls, 163,348 observed; 108 invalid arrivals retained as unknown"
     },
     {
       "name": "Business KPIs and documented denominators",
@@ -41,7 +41,7 @@
     {
       "name": "Unit, quality and integration-test evidence",
       "status": "PASS",
-      "detail": "18 passed, 0 skipped, 0 failed in supplied test XML; inspect runtime provenance in VERIFICATION.md"
+      "detail": "50 passed, 0 skipped, 0 failed in supplied test XML; inspect runtime provenance in VERIFICATION.md"
     },
     {
       "name": "Meaningful Spark workload and execution artifacts",
@@ -63,7 +63,7 @@
   "failed": 0,
   "team_tasks_pending": [
     "Instructor proposal/dataset and rules-component approval; no retrospective approval claimed.",
-    "Allocate four responsibility areas among five members and record actual individual contributions.",
+    "Review the equal 20% role allocation and confirm actual individual contributions.",
     "Each teammate completes manual acceptance and practises the run commands on their laptop.",
     "Record and submit the 5\u20138 minute video; the script is supplied, the video is not recorded.",
     "Complete the live demonstration and individual viva; all members must understand the code."

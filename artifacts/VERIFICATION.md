@@ -1,17 +1,17 @@
-# Verified submission evidence
+# Weekly execution verification
 
-Successful run: https://github.com/JayaDatla/bigdataese/actions/runs/48085338944
+Verification run: https://github.com/JayaDatla/bigdataese/actions/runs/48813044787
 
-Tested source commit: `c170796dc7db4b0794ef29f60d0ca8989c34cf62`.
+Source: seven real MBTA service dates, 8–14 May 2023; 240,771 original agency stop-event rows. Current data and tests supersede the earlier two-hour sample verification.
 
-- Python 3.10, Java 17 and pinned PySpark 3.5.3.
-- **18 tests passed**, no failures or skips, including synthetic and historical Spark parity and exact bundled-file checksum verification.
-- Full historical-data Spark pipeline completed; output includes SQL metrics, plan and route-partitioned Parquet in the CI workspace.
-- Actual listening HTTP server returned healthy, source-correct filtered JSON.
-- Chromium loaded the application, verified route filtering and unavailable cancellation labels, tested feasible/infeasible scenarios and captured five real screenshots without page errors.
-- Report rebuilt with measured Spark evidence and actual screenshot; page count independently checked as **18**.
-- The CI-produced ZIP was downloaded, CRC-checked, raw checksums verified and test XML checked locally. It contains the Spark snapshot and evidence, not the earlier synthetic version.
+- 50 tests passed, zero failures and zero skips.
+- Full weekly Spark execution passed reference-metric parity and wrote the query plan and partitioned Parquet.
+- Live HTTP health and filtered dashboard requests succeeded.
+- Chromium completed 51 checks, including every route/date, directions, hours, reset, CSV downloads, scenarios, date bounds, missing/zero/empty/error states, keyboard controls and mobile layout.
+- 11 strict artifact audit groups passed.
+- 10,556 exact calendar-active trip instances, 189,859 scheduled calls and 163,348 trusted observed calls.
+- 76,931 unmatched source rows remain separate; 108 invalid arrival payloads remain unknown scheduled calls.
 
-A subsequent documentation-only handoff update records this completed result. No implementation changes were made after the successful run. Local sandbox limitations remain documented as local limitations; they do not describe the successful GitHub runtime.
+Execution artifacts: run_evidence.json, tests.xml, browser_checks.json, spark_metrics.json, submission_audit.json and screenshots. The project report and handoff ZIP are regenerated from this run. The workflow conclusion also confirms successful evidence publication; inspect that conclusion before treating a run as fully complete.
 
-Still owned by the team: proposal/instructor approval, individual role/contribution allocation, manual acceptance review, video recording and live demonstration/viva. The dataset remains a selected historical morning, not official network-wide service performance.
+Personal contribution reports are stored only in local_reports/ on the user's laptop; that directory is ignored and excluded from project ZIPs. Instructor approval, manual acceptance, contribution confirmation, video and viva remain team actions.

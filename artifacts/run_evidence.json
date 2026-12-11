@@ -1,38 +1,37 @@
 {
   "engine": "spark",
-  "elapsed_seconds": 9.674,
+  "elapsed_seconds": 20.429,
   "quality": {
-    "raw_rows": 5917,
-    "repaired_unknown_calls": 7,
-    "accepted_rows": 4703,
-    "quarantined_rows": 1221,
+    "raw_rows": 189859,
+    "repaired_unknown_calls": 108,
+    "accepted_rows": 189859,
+    "quarantined_rows": 108,
     "reasons": [
-      "implausible delay",
-      "unknown trip/stop"
+      "implausible delay"
     ],
     "reason_counts": {
-      "implausible delay": 7,
-      "unknown trip/stop": 1214
-    }
+      "implausible delay": 108
+    },
+    "unmatched_source_rows": 76931
   },
   "summary": {
-    "scheduled_trips": 253,
-    "observed_calls": 2927,
-    "on_time_pct": 27.331738981892723,
-    "median_delay_seconds": -37.0,
-    "p90_delay_seconds": 1696.2000000000003,
-    "headway_cv": 0.6174424854820768,
+    "scheduled_trips": 10556,
+    "observed_calls": 163348,
+    "on_time_pct": 33.20212062590298,
+    "median_delay_seconds": -41.0,
+    "p90_delay_seconds": 625.0,
+    "headway_cv": 1.4515384660176662,
     "missed_trip_pct": null,
-    "completion_pct": 30.039525691699605,
-    "observed_stop_coverage_pct": 98.64253393665159,
-    "unknown_call_pct": 37.76312991707421,
-    "service_supply_proxy": 253,
-    "mean_delay_seconds": 190.15920737956952,
-    "late_call_pct": 25.00854116843184,
-    "early_call_pct": 47.65971984967543,
-    "median_scheduled_headway_seconds": 480.0
+    "completion_pct": 58.469117089806744,
+    "observed_stop_coverage_pct": 99.24528301886792,
+    "unknown_call_pct": 13.963520296641192,
+    "service_supply_proxy": 10556,
+    "mean_delay_seconds": 30.862789871929866,
+    "late_call_pct": 18.98951930847026,
+    "early_call_pct": 47.80836006562676,
+    "median_scheduled_headway_seconds": 540.0
   },
-  "generated_at": "2026-12-11T07:18:01.897776+00:00",
-  "source": "MassDOT / MBTA LAMP agency-published historical GTFS-RT archive sample",
+  "generated_at": "2026-12-11T15:25:43.957824+00:00",
+  "source": "MassDOT / MBTA LAMP public subway performance data",
   "spark_verified": true
 }
