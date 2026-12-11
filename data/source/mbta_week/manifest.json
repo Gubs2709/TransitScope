@@ -1,0 +1,269 @@
+{
+  "source": "MassDOT / MBTA LAMP public subway performance data",
+  "source_url": "https://performancedata.mbta.com/",
+  "dictionary_url": "https://github.com/mbta/lamp/blob/main/Data_Dictionary.md",
+  "licence_url": "https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf",
+  "downloaded_at": "2026-12-11T14:51:05.839475+00:00",
+  "service_dates": [
+    "2023-05-08",
+    "2023-05-09",
+    "2023-05-10",
+    "2023-05-11",
+    "2023-05-12",
+    "2023-05-13",
+    "2023-05-14"
+  ],
+  "days": 7,
+  "total_stop_events": 240771,
+  "daily_files": [
+    {
+      "service_date": "2023-05-08",
+      "file": "2023-05-08-subway-on-time-performance-v1.parquet",
+      "csv_file": "2023-05-08-stop-events.csv",
+      "url": "https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2023-05-08-subway-on-time-performance-v1.parquet",
+      "bytes": 1246696,
+      "sha256": "9a90c64e12089463206547e56264d11758e5a1d2c3d35b96ab346a5cb887a4bb",
+      "rows": 37250,
+      "trips": 2604,
+      "duplicate_trip_stop_rows": 26,
+      "routes": [
+        "Blue",
+        "Green-B",
+        "Green-C",
+        "Green-D",
+        "Green-E",
+        "Mattapan",
+        "Orange",
+        "Red"
+      ],
+      "observed_stop_events": 37153,
+      "scheduled_stop_events": 37099
+    },
+    {
+      "service_date": "2023-05-09",
+      "file": "2023-05-09-subway-on-time-performance-v1.parquet",
+      "csv_file": "2023-05-09-stop-events.csv",
+      "url": "https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2023-05-09-subway-on-time-performance-v1.parquet",
+      "bytes": 1242469,
+      "sha256": "28607e74982775fb2f78efdf172f326bd5152630151d0f37c785e65178775e51",
+      "rows": 37148,
+      "trips": 2493,
+      "duplicate_trip_stop_rows": 20,
+      "routes": [
+        "Blue",
+        "Green-B",
+        "Green-C",
+        "Green-D",
+        "Green-E",
+        "Mattapan",
+        "Orange",
+        "Red"
+      ],
+      "observed_stop_events": 37044,
+      "scheduled_stop_events": 37008
+    },
+    {
+      "service_date": "2023-05-10",
+      "file": "2023-05-10-subway-on-time-performance-v1.parquet",
+      "csv_file": "2023-05-10-stop-events.csv",
+      "url": "https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2023-05-10-subway-on-time-performance-v1.parquet",
+      "bytes": 1277623,
+      "sha256": "5998ebc8f7ead7ca960ec13c3d1800170d6bb5f18246611c0d77e2761788c210",
+      "rows": 38227,
+      "trips": 2901,
+      "duplicate_trip_stop_rows": 32,
+      "routes": [
+        "Blue",
+        "Green-B",
+        "Green-C",
+        "Green-D",
+        "Green-E",
+        "Mattapan",
+        "Orange",
+        "Red"
+      ],
+      "observed_stop_events": 38112,
+      "scheduled_stop_events": 38071
+    },
+    {
+      "service_date": "2023-05-11",
+      "file": "2023-05-11-subway-on-time-performance-v1.parquet",
+      "csv_file": "2023-05-11-stop-events.csv",
+      "url": "https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2023-05-11-subway-on-time-performance-v1.parquet",
+      "bytes": 1248695,
+      "sha256": "4b4cd435b27067d8cd9257eb72e0f5ba5d446fb1e8b90219fce68f6304bd0e7f",
+      "rows": 37277,
+      "trips": 2630,
+      "duplicate_trip_stop_rows": 21,
+      "routes": [
+        "Blue",
+        "Green-B",
+        "Green-C",
+        "Green-D",
+        "Green-E",
+        "Mattapan",
+        "Orange",
+        "Red"
+      ],
+      "observed_stop_events": 37152,
+      "scheduled_stop_events": 37123
+    },
+    {
+      "service_date": "2023-05-12",
+      "file": "2023-05-12-subway-on-time-performance-v1.parquet",
+      "csv_file": "2023-05-12-stop-events.csv",
+      "url": "https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2023-05-12-subway-on-time-performance-v1.parquet",
+      "bytes": 1257942,
+      "sha256": "bc1a32afb5e008646a76f6df35d21d24bcdca1e11f6eb6e108c90f7ec7a8e1b0",
+      "rows": 37630,
+      "trips": 2701,
+      "duplicate_trip_stop_rows": 12,
+      "routes": [
+        "Blue",
+        "Green-B",
+        "Green-C",
+        "Green-D",
+        "Green-E",
+        "Mattapan",
+        "Orange",
+        "Red"
+      ],
+      "observed_stop_events": 37489,
+      "scheduled_stop_events": 37486
+    },
+    {
+      "service_date": "2023-05-13",
+      "file": "2023-05-13-subway-on-time-performance-v1.parquet",
+      "csv_file": "2023-05-13-stop-events.csv",
+      "url": "https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2023-05-13-subway-on-time-performance-v1.parquet",
+      "bytes": 929182,
+      "sha256": "fcdb6653dcc86f35150abe3101870cbdca7dcebc21f996a5664f17e588290655",
+      "rows": 27892,
+      "trips": 2362,
+      "duplicate_trip_stop_rows": 10,
+      "routes": [
+        "Blue",
+        "Green-B",
+        "Green-C",
+        "Green-D",
+        "Green-E",
+        "Mattapan",
+        "Orange",
+        "Red"
+      ],
+      "observed_stop_events": 27665,
+      "scheduled_stop_events": 25700
+    },
+    {
+      "service_date": "2023-05-14",
+      "file": "2023-05-14-subway-on-time-performance-v1.parquet",
+      "csv_file": "2023-05-14-stop-events.csv",
+      "url": "https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2023-05-14-subway-on-time-performance-v1.parquet",
+      "bytes": 847228,
+      "sha256": "d10cee1c0d5624ecb85a33bbcd18108449bb37034e89a364a5b510c73b71155a",
+      "rows": 25347,
+      "trips": 2007,
+      "duplicate_trip_stop_rows": 3,
+      "routes": [
+        "Blue",
+        "Green-B",
+        "Green-C",
+        "Green-D",
+        "Green-E",
+        "Mattapan",
+        "Orange",
+        "Red"
+      ],
+      "observed_stop_events": 25110,
+      "scheduled_stop_events": 23355
+    }
+  ],
+  "matching_schedules": [
+    {
+      "service_date": "2023-05-08",
+      "file": "gtfs-1.zip",
+      "url": "https://cdn.mbtace.com/archive/20230505.zip",
+      "bytes": 12703985,
+      "sha256": "20d4f27ec50b6b36a1d12fc268c1928c79e7d549d7fe1664cc242c03ce5e0f17",
+      "feed_start_date": "20230505",
+      "feed_end_date": "20230509"
+    },
+    {
+      "service_date": "2023-05-09",
+      "file": "gtfs-1.zip",
+      "url": "https://cdn.mbtace.com/archive/20230505.zip",
+      "bytes": 12703985,
+      "sha256": "20d4f27ec50b6b36a1d12fc268c1928c79e7d549d7fe1664cc242c03ce5e0f17",
+      "feed_start_date": "20230505",
+      "feed_end_date": "20230509"
+    },
+    {
+      "service_date": "2023-05-10",
+      "file": "gtfs-2.zip",
+      "url": "https://cdn.mbtace.com/archive/20230510.zip",
+      "bytes": 13017525,
+      "sha256": "d408405ba3ee0684e645bd8bbe6d02010f281a29cefd8b36b8060ae930b5b1ab",
+      "feed_start_date": "20230510",
+      "feed_end_date": "20230511"
+    },
+    {
+      "service_date": "2023-05-11",
+      "file": "gtfs-2.zip",
+      "url": "https://cdn.mbtace.com/archive/20230510.zip",
+      "bytes": 13017525,
+      "sha256": "d408405ba3ee0684e645bd8bbe6d02010f281a29cefd8b36b8060ae930b5b1ab",
+      "feed_start_date": "20230510",
+      "feed_end_date": "20230511"
+    },
+    {
+      "service_date": "2023-05-12",
+      "file": "gtfs-3.zip",
+      "url": "https://cdn.mbtace.com/archive/20230512.zip",
+      "bytes": 13012606,
+      "sha256": "fd1fcf261c3c789110eb8903bc17c18c1fc1f613722a449a447445d7876d315e",
+      "feed_start_date": "20230512",
+      "feed_end_date": "20230518"
+    },
+    {
+      "service_date": "2023-05-13",
+      "file": "gtfs-3.zip",
+      "url": "https://cdn.mbtace.com/archive/20230512.zip",
+      "bytes": 13012606,
+      "sha256": "fd1fcf261c3c789110eb8903bc17c18c1fc1f613722a449a447445d7876d315e",
+      "feed_start_date": "20230512",
+      "feed_end_date": "20230518"
+    },
+    {
+      "service_date": "2023-05-14",
+      "file": "gtfs-3.zip",
+      "url": "https://cdn.mbtace.com/archive/20230512.zip",
+      "bytes": 13012606,
+      "sha256": "fd1fcf261c3c789110eb8903bc17c18c1fc1f613722a449a447445d7876d315e",
+      "feed_start_date": "20230512",
+      "feed_end_date": "20230518"
+    }
+  ],
+  "interpretation": "Agency-processed stop events. stop_timestamp can be an observed vehicle-position stop time or a trip-update fallback. These files differ from the original raw vehicle-position sample. Missing events do not establish cancellations.",
+  "integration_status": "Downloaded and source-validated; existing dashboard inputs are unchanged.",
+  "hashes": {
+    "2023-05-08-stop-events.csv": "fcefce58e63c6ece8d188ab331185a6ee53404f837bcea0a6321d5994423623f",
+    "2023-05-08-subway-on-time-performance-v1.parquet": "9a90c64e12089463206547e56264d11758e5a1d2c3d35b96ab346a5cb887a4bb",
+    "2023-05-09-stop-events.csv": "581be3e1fbebaa8591e9a4a6272075941605176827e7a38f510c95f0c3a62950",
+    "2023-05-09-subway-on-time-performance-v1.parquet": "28607e74982775fb2f78efdf172f326bd5152630151d0f37c785e65178775e51",
+    "2023-05-10-stop-events.csv": "2749b24649989d82cf7bd7b2c3a400f683734d5680ebf7b5920c75e5a60633e8",
+    "2023-05-10-subway-on-time-performance-v1.parquet": "5998ebc8f7ead7ca960ec13c3d1800170d6bb5f18246611c0d77e2761788c210",
+    "2023-05-11-stop-events.csv": "ed693018e6615f8ad066e06fd3b2d66d3d07dbbc7a6c2d6dec2d47c25986c995",
+    "2023-05-11-subway-on-time-performance-v1.parquet": "4b4cd435b27067d8cd9257eb72e0f5ba5d446fb1e8b90219fce68f6304bd0e7f",
+    "2023-05-12-stop-events.csv": "20e8d77a46063562dcd423c16597a1c9473c6dbd81be480340806768b9e0b019",
+    "2023-05-12-subway-on-time-performance-v1.parquet": "bc1a32afb5e008646a76f6df35d21d24bcdca1e11f6eb6e108c90f7ec7a8e1b0",
+    "2023-05-13-stop-events.csv": "2b420b34834289c1f1c4a537373ef5f296be07bf4c3c9a385ec67d707c956faa",
+    "2023-05-13-subway-on-time-performance-v1.parquet": "fcdb6653dcc86f35150abe3101870cbdca7dcebc21f996a5664f17e588290655",
+    "2023-05-14-stop-events.csv": "ca9fcced90208c578f85f9b7cba83d1558b5b4b8ca9731a06aeafcb7899f1b81",
+    "2023-05-14-subway-on-time-performance-v1.parquet": "d10cee1c0d5624ecb85a33bbcd18108449bb37034e89a364a5b510c73b71155a",
+    "archived_feeds.txt": "ac32320b564c188ac64f86f9038eb07d7e64722dc0665936f0da0afd3d43be3d",
+    "gtfs-1.zip": "20d4f27ec50b6b36a1d12fc268c1928c79e7d549d7fe1664cc242c03ce5e0f17",
+    "gtfs-2.zip": "d408405ba3ee0684e645bd8bbe6d02010f281a29cefd8b36b8060ae930b5b1ab",
+    "gtfs-3.zip": "fd1fcf261c3c789110eb8903bc17c18c1fc1f613722a449a447445d7876d315e",
+    "index.csv": "de9b7ffb4688fa905efcc4cc5bf4c8fc98dde77ab1f6d72a2ad7c585d9915354"
+  }
+}
