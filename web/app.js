@@ -18,7 +18,7 @@ svg.innerHTML=`<text x="8" y="18" font-size="11" fill="#61726e">${esc(label)}</t
 function map(stops){if(!stops.length){$('map').innerHTML='<text x="20" y="80">No stops</text>';return;}
 const lats=stops.map(s=>s.stop_lat),lons=stops.map(s=>s.stop_lon);let minx=Math.min(...lons),maxx=Math.max(...lons),miny=Math.min(...lats),maxy=Math.max(...lats);
 const x=s=>40+(s.stop_lon-minx)/(maxx-minx||1)*470,y=s=>265-(s.stop_lat-miny)/(maxy-miny||1)*230;
-$('map').innerHTML='<rect x="0" y="0" width="560" height="300" fill="#f3f7f4" rx="8"/>' +stops.map(s=>`<circle cx="${x(s)}" cy="${y(s)}" r="7" fill="${s.median_delay_seconds==null?'#aeb9b3':s.median_delay_seconds>300?'#ce7a2d':'#126b56'}" stroke="white" stroke-width="2"><title>${esc(s.stop_name)} | median: ${fmt(s.median_delay_seconds)} s | observed calls: ${s.observed_calls}</title></circle>`).join('')+`<text x="15" y="20" font-size="11">N ↑</text><text x="15" y="290" font-size="10">${miny.toFixed(3)}–${maxy.toFixed(3)}° N / ${Math.abs(minx).toFixed(3)}–${Math.abs(maxx).toFixed(3)}° ${maxx<0?'W':'E'}</text>`;
+$('map').innerHTML='<rect x="0" y="0" width="560" height="300" fill="#f3f7f4" rx="8"/>' +stops.map(s=>`<circle cx="${x(s)}" cy="${y(s)}" r="7" fill="${s.median_delay_seconds==null?'#aeb9b3':s.median_delay_seconds>300?'#ce7a2d':'#126b56'}" stroke="white" stroke-width="2"><title>${esc(s.stop_name)} | median: ${unit(s.median_delay_seconds,' s')} | observed calls: ${s.observed_calls}</title></circle>`).join('')+`<text x="15" y="20" font-size="11">N ↑</text><text x="15" y="290" font-size="10">${miny.toFixed(3)}–${maxy.toFixed(3)}° N / ${Math.abs(minx).toFixed(3)}–${Math.abs(maxx).toFixed(3)}° ${maxx<0?'W':'E'}</text>`;
 }
 function validateFilters(){
   if(!initialized)return;
