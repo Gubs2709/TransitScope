@@ -1,6 +1,6 @@
 # Weekly execution verification
 
-Verification run: https://github.com/JayaDatla/bigdataese/actions/runs/48813044787
+Verification run: https://github.com/JayaDatla/bigdataese/actions/runs/48822247287
 
 Source: seven real MBTA service dates, 8–14 May 2023; 240,771 original agency stop-event rows. Current data and tests supersede the earlier two-hour sample verification.
 

@@ -1,6 +1,6 @@
 {
   "engine": "spark",
-  "elapsed_seconds": 20.429,
+  "elapsed_seconds": 19.645,
   "quality": {
     "raw_rows": 189859,
     "repaired_unknown_calls": 108,
@@ -31,7 +31,7 @@
     "early_call_pct": 47.80836006562676,
     "median_scheduled_headway_seconds": 540.0
   },
-  "generated_at": "2026-12-11T15:25:43.957824+00:00",
+  "generated_at": "2026-12-11T16:13:46.244072+00:00",
   "source": "MassDOT / MBTA LAMP public subway performance data",
   "spark_verified": true
 }
