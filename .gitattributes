@@ -4,3 +4,7 @@ data/source/** -text
 *.pdf -text
 *.png -text
 *.zip -text
+
+# Weekly source hashes must survive Windows checkout unchanged.
+data/source/mbta_week/** -text
+data/weekly/raw/** -text

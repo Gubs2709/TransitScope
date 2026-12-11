@@ -27,6 +27,8 @@ def import_week(source=SOURCE, root=DATA):
         if hashlib.sha256((source/name).read_bytes()).hexdigest() != expected:
             raise ValueError('Weekly source checksum mismatch: '+name)
     dates = upstream['service_dates']
+    if [d['service_date'] for d in upstream['daily_files']] != dates or {d['service_date'] for d in upstream['matching_schedules']} != set(dates):
+        raise ValueError('Daily files and schedule coverage must match all seven service dates')
     parsed = [datetime.strptime(d,'%Y-%m-%d').date() for d in dates]
     if len(parsed) != 7 or any((b-a).days != 1 for a,b in zip(parsed,parsed[1:])):
         raise ValueError('Expected seven distinct consecutive service dates')

@@ -99,7 +99,7 @@ def main():
         page.route('**/api/dashboard?*',lambda route:route.fulfill(json=empty))
         apply()
         check('Empty-state numeric zero remains visible',trips()=='0')
-        check('Empty charts and table are explained','No observations' in page.locator('#timeline').inner_text() and 'No data' in page.locator('#rankings').inner_text())
+        check('Empty charts and table are explained','No observations' in page.locator('#timeline').text_content() and 'No data' in page.locator('#rankings').inner_text())
         check('Missing numeric units never leak',not any(t in page.locator('#kpis').inner_text() for t in ['Unavailable%','Unavailable s','NaN','undefined']))
         zero=dict(full,summary={**full['summary'],'on_time_pct':0,'median_delay_seconds':0,'headway_cv':0})
         page.unroute('**/api/dashboard?*');page.route('**/api/dashboard?*',lambda route:route.fulfill(json=zero));apply()

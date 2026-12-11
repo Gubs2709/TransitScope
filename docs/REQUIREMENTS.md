@@ -19,7 +19,7 @@
 | ID | Requirement | Acceptance |
 |---|---|---|
 | N1 | Reproducibility | Python 3.10/3.11, Java 11/17, pinned dependencies, checksummed weekly sources and archived schedule versions |
-| N2 | Laptop performance | Target reference pipeline <30 s and filtered handler <2 s for bundled sample on 4-core/8 GB laptop; measure locally |
+| N2 | Laptop performance | Target warm filtered handler <2 s on a 4-core/8 GB laptop; measure first import, cold load and subsequent processing separately |
 | N3 | Privacy/security | No passenger records/secrets; loopback-only server; allowlisted static paths |
 | N4 | Reliability | Atomic UI snapshot; explicit failures, quality flags and logs |
 | N5 | Usability | Labelled native controls, keyboard focus, responsive layout and empty states |

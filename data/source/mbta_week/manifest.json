@@ -244,7 +244,7 @@
     }
   ],
   "interpretation": "Agency-processed stop events. stop_timestamp can be an observed vehicle-position stop time or a trip-update fallback. These files differ from the original raw vehicle-position sample. Missing events do not establish cancellations.",
-  "integration_status": "Downloaded and source-validated; existing dashboard inputs are unchanged.",
+  "integration_status": "Connected to the default weekly pipeline and dashboard through mobility/import_week.py.",
   "hashes": {
     "2023-05-08-stop-events.csv": "fcefce58e63c6ece8d188ab331185a6ee53404f837bcea0a6321d5994423623f",
     "2023-05-08-subway-on-time-performance-v1.parquet": "9a90c64e12089463206547e56264d11758e5a1d2c3d35b96ab346a5cb887a4bb",
