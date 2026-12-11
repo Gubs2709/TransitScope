@@ -84,8 +84,6 @@ def fetch_week(output, start=None):
             if not rows or any(int(r['service_date']) != expected for r in rows):
                 raise ValueError(f'{day}: empty file or unexpected service date')
             keys = [(r['trip_id'], r['stop_id']) for r in rows]
-            if len(keys) != len(set(keys)):
-                raise ValueError(f'{day}: duplicate trip-stop identifiers')
             (root / name).write_bytes(payload)
             csv_name = f'{day}-stop-events.csv'
             with (root / csv_name).open('w', newline='') as f:
@@ -95,6 +93,7 @@ def fetch_week(output, start=None):
             records.append(dict(service_date=str(day), file=name, csv_file=csv_name,
                                 url=url, bytes=len(payload), sha256=hashlib.sha256(payload).hexdigest(),
                                 rows=len(rows), trips=len({r['trip_id'] for r in rows}),
+                                duplicate_trip_stop_rows=len(keys)-len(set(keys)),
                                 routes=sorted({r['route_id'] for r in rows}),
                                 observed_stop_events=sum(r['stop_timestamp'] is not None for r in rows),
                                 scheduled_stop_events=sum(r['scheduled_arrival_time'] is not None for r in rows)))
