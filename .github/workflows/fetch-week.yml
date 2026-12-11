@@ -1,0 +1,36 @@
+name: Download real MBTA week
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch_mbta_week.py
+      - .github/workflows/fetch-week.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m pip install -r requirements-data.txt
+      - name: Download and validate seven actual service dates and matching schedules
+        run: python scripts/fetch_mbta_week.py --output data/source/mbta_week
+      - name: Preserve verified source files in the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/source/mbta_week
+          git commit -m "Add seven days of real MBTA subway data and matching GTFS archives"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mbta-real-week
+          path: data/source/mbta_week/
+          if-no-files-found: ignore
