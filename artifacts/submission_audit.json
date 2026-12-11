@@ -1,5 +1,5 @@
 {
-  "audited_at": "2026-12-08T15:02:41.677158+00:00",
+  "audited_at": "2026-12-11T07:18:31.570666+00:00",
   "scope": "Artifact integrity and executable contracts, not instructor or user acceptance certification",
   "require_spark": true,
   "checks": [

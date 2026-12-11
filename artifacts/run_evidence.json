@@ -1,6 +1,6 @@
 {
   "engine": "spark",
-  "elapsed_seconds": 7.741,
+  "elapsed_seconds": 9.674,
   "quality": {
     "raw_rows": 5917,
     "repaired_unknown_calls": 7,
@@ -32,7 +32,7 @@
     "early_call_pct": 47.65971984967543,
     "median_scheduled_headway_seconds": 480.0
   },
-  "generated_at": "2026-12-08T15:02:20.513620+00:00",
+  "generated_at": "2026-12-11T07:18:01.897776+00:00",
   "source": "MassDOT / MBTA LAMP agency-published historical GTFS-RT archive sample",
   "spark_verified": true
 }
