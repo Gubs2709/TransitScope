@@ -47,7 +47,7 @@ async function load(){
   try{
     validateFilters();loading=true;$('apply').disabled=true;$('reset').disabled=true;disableExport();
     $('error').textContent='';$('status').textContent='Loading…';
-    const applied=params();const d=await get('/api/dashboard?'+applied);latest=d;
+    const applied=initialized?params():new URLSearchParams();const d=await get('/api/dashboard?'+applied);latest=d;
     if(!initialized)initialize(d);
     $('provenance').textContent=d.provenance+' · '+(d.metadata.attribution||'');
     $('status').textContent=`Snapshot ${new Date(d.generated_at).toLocaleString()} · Engine: ${d.engine} · ${fmt(d.summary.observed_calls,0)} observed calls in selection`;

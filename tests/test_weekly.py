@@ -131,3 +131,19 @@ def test_default_weekly_source_if_bundled():
     assert len(rows)==sum(d['scheduled_calls'] for d in provenance['daily'])
     assert len(rows)==189859
     assert all(r['delay_seconds'] is None for r in rows if r['status']=='unknown')
+    assert len(rejected)==108
+    assert len({r['trip_id'] for r in rows})==10556
+    assert sum(r['status']=='observed' for r in rows)==163348
+    assert len(stops)==265
+    source=ROOT/'data/source/mbta_week'
+    actuals={}
+    for day in json.loads((source/'manifest.json').read_text())['daily_files']:
+        for event in read_csv(source/day['csv_file']):
+            if event['stop_timestamp']:
+                key=(day['service_date']+':'+event['trip_id'],event['stop_id'])
+                epoch=int(event['stop_timestamp'])
+                actuals[key]=min(epoch,actuals.get(key,epoch))
+    for row in rows:
+        if row['status']=='observed':
+            expected=datetime.fromtimestamp(actuals[(row['trip_id'],row['stop_id'])],ZoneInfo('America/New_York')).replace(tzinfo=None).isoformat()
+            assert row['actual_arrival']==expected
