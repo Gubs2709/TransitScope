@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
- A[Pinned MBTA GTFS + GTFS-RT archive] --> B[Bundled source CSV exports]
+ A[Seven MBTA performance dates + archived GTFS] --> B[Original Parquet + daily CSV + GTFS ZIPs]
  B --> C[Active calendar + exact trip/stop join]
  C --> D[Immutable normalized raw + SHA256]
  D --> E[Validation + unknown-call repair]
@@ -35,12 +35,14 @@ python -m mobility.server
 To rebuild the normalized inputs from supplied source exports without overwriting raw data:
 
 ```bash
-python -m mobility.import_mbta --output /tmp/transitscope-reimport
+python -m mobility.import_week --output /tmp/transitscope-reimport
 python -m mobility.pipeline --data-dir /tmp/transitscope-reimport
 python -m mobility.server --data-dir /tmp/transitscope-reimport --port 8502
 ```
 
-Optional upstream reacquisition requires internet and `requirements-data.txt` (PyArrow); normal execution does not. Run `python scripts/fetch_mbta.py --output /tmp/mbta-new-exports`, then import that directory. Each downloaded binary must match its pinned Git blob SHA. The original acquisition here used GitHub connector downloads and a local Java Parquet-to-CSV reader because shell downloads were blocked. The optional Python downloader applies the same selection and field conversion.
+Optional upstream reacquisition needs internet and requirements-data.txt. Run `python scripts/fetch_mbta_week.py --start 2023-05-08 --output /tmp/mbta-week-source`, then import that directory with --source. The default offline importer uses the bundled source files and creates data/weekly/raw only if absent. Existing raw directories are never overwritten. Delete no working data simply to rerun processing; the pipeline verifies and reuses it.
+
+The original two-hour adapter and data are retained only for regression tests. The weekly dashboard uses data/weekly/cleaned and data/weekly/curated. Spark plans and partitioned Parquet live under data/weekly/curated. Server caches refresh when the snapshot file identity changes.
 
 ## Recovery
 
@@ -52,7 +54,7 @@ Optional upstream reacquisition requires internet and `requirements-data.txt` (P
 | Java gateway failure | Check Java 11/17 and JAVA_HOME; blocked sockets require an unrestricted runtime |
 | Hostname resolution issue | Try SPARK_LOCAL_IP=127.0.0.1 before the Spark command |
 | Port occupied | Stop previous server or use --port 8502 |
-| Empty selection | Reset route/direction/date/hour filters; N/A is deliberate |
+| Empty selection | Reset route/direction/date/hour filters; unavailable reliability is deliberate; zero selected trips remains visible |
 | Unmatched schedule IDs | Review source version; never fabricate a matching schedule |
 | Extreme/early delays | Review quarantine, archived timetable alignment and stop-detection semantics |
 

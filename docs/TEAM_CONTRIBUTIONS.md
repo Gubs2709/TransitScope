@@ -42,7 +42,7 @@ Shares represent overall responsibility and effort across implementation, review
 - Review checksums, schema and relational validation, unmatched-event quarantine and unknown-telemetry handling.
 - Document field definitions, source limitations and data-quality outcomes.
 
-**Associated work:** [source acquisition](../scripts/fetch_mbta.py), [historical importer](../mobility/import_mbta.py), [validation](../mobility/validate.py), [I/O helpers](../mobility/io.py), [dataset card](DATASET_CARD.md), `data/source/mbta/` and `data/raw/`.
+**Associated work:** [weekly source acquisition](../scripts/fetch_mbta_week.py), [weekly importer](../mobility/import_week.py), [validation](../mobility/validate.py), [I/O helpers](../mobility/io.py), [dataset card](DATASET_CARD.md), `data/source/mbta_week/` and `data/weekly/raw/`.
 
 ### DARSHAN PREMRAJ
 

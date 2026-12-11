@@ -5,7 +5,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from .config import DATA
+from .config import DATA, ROOT
 from .io import read_csv, write_csv, write_json
 
 COMMIT = '88a4ad2bf79b23b1f951eb9921f91edd16937758'
@@ -15,7 +15,7 @@ LICENCE = 'https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop
 
 
 
-def import_sample(source=DATA/'source'/'mbta', root=DATA):
+def import_sample(source=ROOT/'data'/'source'/'mbta', root=DATA):
     raw = root/'raw'
     if (raw/'manifest.json').exists():
         raise FileExistsError('Raw data already exists; choose a new output directory.')
@@ -96,7 +96,7 @@ def import_sample(source=DATA/'source'/'mbta', root=DATA):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source',type=Path,default=DATA/'source'/'mbta')
+    parser.add_argument('--source',type=Path,default=ROOT/'data'/'source'/'mbta')
     parser.add_argument('--output',type=Path,default=DATA)
     args=parser.parse_args()
     print(import_sample(args.source,args.output))

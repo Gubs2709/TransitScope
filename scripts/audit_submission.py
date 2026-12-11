@@ -47,7 +47,7 @@ def audit(root=ROOT, require_spark=False):
             'mobility/decision.py', 'mobility/pipeline.py', 'mobility/spark_engine.py',
             'mobility/server.py', 'tests/test_project.py', 'web/index.html',
             'web/app.js', 'web/style.css', '.github/workflows/verify.yml',
-            'data/raw/manifest.json', 'data/source/mbta/upstream_sources.json',
+            'data/weekly/raw/manifest.json', 'data/source/mbta/upstream_sources.json',
         ]
         missing = [p for p in required if not (root / p).is_file()]
         expect(not missing, 'Missing files: ' + ', '.join(missing))
@@ -68,31 +68,35 @@ def audit(root=ROOT, require_spark=False):
     check('Requirements and analytical questions', requirements)
 
     def source():
-        provenance = json.loads(read('data/raw/source_provenance.json'))
-        for name, expected in provenance['export_hashes'].items():
-            payload = (root / 'data/source/mbta' / name).read_bytes()
-            expect(hashlib.sha256(payload).hexdigest() == expected, 'Source export checksum mismatch: ' + name)
-        upstream = json.loads(read('data/source/mbta/upstream_sources.json'))
-        expect(len(upstream['files']) == 8, 'Expected eight pinned upstream archive files')
-        expect(all(item['git_blob_sha'] and item['url'] for item in upstream['files']), 'Missing source URL or blob identity')
-        manifest = json.loads(read('data/raw/manifest.json'))
+        provenance = json.loads(read('data/weekly/raw/source_provenance.json'))
+        upstream = json.loads(read('data/source/mbta_week/manifest.json'))
+        for name, expected in upstream['hashes'].items():
+            payload = (root / 'data/source/mbta_week' / name).read_bytes()
+            expect(hashlib.sha256(payload).hexdigest() == expected, 'Source checksum mismatch: ' + name)
+        expect(upstream['days'] == 7 and len(upstream['daily_files']) == 7, 'Expected seven real daily files')
+        expect(upstream['total_stop_events'] == sum(r['rows'] for r in upstream['daily_files']), 'Source total mismatch')
+        manifest = json.loads(read('data/weekly/raw/manifest.json'))
         expect(manifest['timezone'] == 'America/New_York', 'Unexpected source timezone')
         expect(manifest['licence'].startswith('https://cdn.mbta.com/'), 'Missing original data licence')
-        return 'Source CSV hashes match; eight upstream URLs/blob identities, licence, timezone and attribution retained'
+        expect(manifest['service_dates'] == upstream['service_dates'], 'Imported dates differ from source dates')
+        return 'Seven checksummed daily files, three applicable GTFS archives, original licence and timezone retained'
 
     check('Real-data provenance and preserved source exports', source)
     calculated = {}
 
     def data():
-        rows, rejected, routes, stops = validate(root / 'data/raw')
+        rows, rejected, routes, stops = validate(root / 'data/weekly/raw')
         summary = metrics(add_headways(rows))
-        expect(len(rows) == 4703 and len(routes) == 7 and len(stops) == 221, 'Historical sample counts changed; investigate')
-        expect(len(rejected) == 1221, 'Quarantine count changed; investigate')
-        expect(summary['observed_calls'] == 2927 and summary['scheduled_trips'] == 253, 'Observation/trip count changed')
+        manifest = json.loads(read('data/weekly/raw/manifest.json'))
+        provenance = json.loads(read('data/weekly/raw/source_provenance.json'))
+        expect(len(rows) == manifest['expected_calls'] and len(rows) > 200000, 'Incomplete weekly schedule grid')
+        expect(len(routes) == 8 and len(stops) > 200, 'Missing route or stop coverage')
+        expect(sorted({r['service_date'] for r in rows}) == manifest['service_dates'], 'Missing service date')
+        expect(summary['scheduled_trips'] == provenance['matched_schedule_trips'], 'Trip total mismatch')
         expect(summary['missed_trip_pct'] is None, 'Unlabelled cancellation rate must stay unavailable')
-        expect(sum(r['quality_flag'] != 'valid' for r in rows) == 7, 'Seven invalid payloads must remain unknown calls')
+        expect(all(r['delay_seconds'] is None for r in rows if r['status'] == 'unknown'), 'Unknown call has a delay')
         calculated.update(summary)
-        return 'Raw hashes valid; 253 trips, 4,703 calls, 2,927 observed calls; 1,221 quarantined payloads with seven retained unknown calls'
+        return f"Seven dates, {summary['scheduled_trips']:,} exact matched trips, {len(rows):,} calls, {summary['observed_calls']:,} observed; {len(rejected):,} invalid arrivals retained as unknown"
 
     check('Raw integrity, schedule joins, quality and KPI recomputation', data)
 
@@ -119,11 +123,11 @@ def audit(root=ROOT, require_spark=False):
     check('Justified rules component and baseline', rules)
 
     def snapshot():
-        saved = json.loads(read('data/curated/snapshot.json'))
+        saved = json.loads(read('data/weekly/curated/snapshot.json'))
         for key, expected in calculated.items():
             actual = saved['summary'][key]
             expect(actual == expected or isinstance(actual, (int, float)) and expected is not None and math.isclose(actual, expected, abs_tol=1e-7), 'Snapshot mismatch: ' + key)
-        expect(saved['metadata']['source_kind'] == 'mbta_lamp_historical_extract', 'Default UI source must be historical MBTA data')
+        expect(saved['metadata']['source_kind'] == 'mbta_lamp_weekly_performance', 'Default UI source must be historical MBTA data')
         return 'Current dashboard snapshot matches fresh raw-data calculations and source labels'
 
     check('Pipeline-to-UI snapshot contract', snapshot)
@@ -132,7 +136,7 @@ def audit(root=ROOT, require_spark=False):
         cases = list(ET.fromstring(read('artifacts/tests.xml')).iter('testcase'))
         failures = sum(c.find('failure') is not None or c.find('error') is not None for c in cases)
         skips = sum(c.find('skipped') is not None for c in cases)
-        expect(len(cases) >= 18 and failures == 0, 'Missing/incomplete or failed test evidence')
+        expect(len(cases) >= 50 and failures == 0, 'Missing/incomplete or failed test evidence')
         expect(not require_spark or skips == 0, 'Spark verification requires zero skipped tests')
         return f'{len(cases)-skips-failures} passed, {skips} skipped, {failures} failed in supplied test XML; inspect runtime provenance in VERIFICATION.md'
 
@@ -142,8 +146,8 @@ def audit(root=ROOT, require_spark=False):
         evidence = json.loads(read('artifacts/run_evidence.json'))
         if require_spark:
             expect(evidence['engine'] == 'spark' and evidence['spark_verified'], 'Run the Spark pipeline before the strict audit')
-            expect((root / 'data/curated/calls.parquet').is_dir(), 'Run Spark locally: partitioned Parquet is regenerated, not bundled')
-            expect((root / 'data/curated/spark_plan.txt').is_file(), 'Missing Spark plan')
+            expect((root / 'data/weekly/curated/calls.parquet').is_dir(), 'Run Spark locally: partitioned Parquet is regenerated, not bundled')
+            expect((root / 'data/weekly/curated/spark_plan.txt').is_file(), 'Missing Spark plan')
             expect((root / 'artifacts/spark_metrics.json').is_file(), 'Missing Spark/reference parity metrics')
             return 'Explicit Spark evidence, query plan, aggregate output and regenerated partitioned Parquet present'
         return f"Recorded engine={evidence['engine']}, spark_verified={evidence['spark_verified']}; use --require-spark after a fresh Spark run to check runtime files"
@@ -174,7 +178,7 @@ def audit(root=ROOT, require_spark=False):
     check('Operations, responsible use and teammate guide', operating_docs)
     pending = [
         'Instructor proposal/dataset and rules-component approval; no retrospective approval claimed.',
-        'Allocate four responsibility areas among five members and record actual individual contributions.',
+        'Review the equal 20% role allocation and confirm actual individual contributions.',
         'Each teammate completes manual acceptance and practises the run commands on their laptop.',
         'Record and submit the 5–8 minute video; the script is supplied, the video is not recorded.',
         'Complete the live demonstration and individual viva; all members must understand the code.',

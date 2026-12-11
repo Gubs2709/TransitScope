@@ -1,90 +1,35 @@
-# Demo script — approximately 6 minutes 45 seconds
+# TransitScope weekly demonstration script
 
-For a fresh clone, follow [the teammate guide](../TEAMMATE_GUIDE.md) first; it includes this narration and full platform-specific setup.
+Prepare the environment before recording. Use the live dashboard and actual current evidence; do not read old sample totals. Target length: about 6:45.
 
-## Prepare before recording
+## 0:00–0:40 Problem and scope
 
-Extract TransitScope or clone the repository. From the project root, with Python 3.10/3.11 and Java 11/17 installed:
+Introduce Group 3 and the operations planner workflow: investigate reliability, inspect missing telemetry and compare illustrative headway/fleet choices. State that this is an independent student application using MassDOT/MBTA historical data.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-java -version
-python -m mobility.pipeline --engine spark
-python -m pytest -q --junitxml=artifacts/tests.xml
-python scripts/build_report.py
-python -m mobility.server
-```
+## 0:40–1:30 Real weekly sources
 
-Open http://127.0.0.1:8501. Keep this server running; open a second terminal in the same project and activate the venv. Increase the font size. Complete ACCEPTANCE.md. Optional actual screenshots: install requirements-ui.txt, run `python -m playwright install chromium`, then `python scripts/browser_check.py` and regenerate the report. Do not claim a skipped/failed Spark command passed. GitHub's latest verified artifact can supply evidence, but practise the live run locally.
+Open data/source/mbta_week/manifest.json and DATASET_CARD.md. Explain seven consecutive dates, 8–14 May 2023, 240,771 source stop-event rows, eight routes and three date-applicable archived GTFS feeds. Stop timestamps are agency-processed and may use a trip-update fallback. Repeated events use the earliest non-null timestamp; unmatched added trips are quarantined. Missing observations do not establish cancellations.
 
-## 0:00–0:40 — problem and product
+## 1:30–2:25 Pipeline and Spark
 
-Show overview. Say: “We are Group 3, and this is TransitScope, our Urban Mobility Analytics and Public Transport Reliability Platform. Our named user is a transport operations planner investigating unreliable routes and comparing service headways with available fleet. We use historical data provided by MassDOT and MBTA. This is an independent student application, not an official agency dashboard.”
+Show the runbook diagram and execute `python -m mobility.pipeline --engine spark`. Explain per-date calendar-active exact joins, date-prefixed trip identifiers, validation, unknown-call retention, direction/origin/day lag windows, SQL aggregates, Parquet and parity with the independent Python engine. Show data/weekly/curated/spark_plan.txt and current run_evidence.json. If using CI evidence, identify the actual run instead of presenting it as a live local run.
 
-## 0:40–1:30 — real sources and limits
+## 2:25–3:40 Dashboard controls
 
-Open data/source/mbta/upstream_sources.json, then DATASET_CARD.md. Say: “We pin the agency's archived GTFS and two vehicle-position partitions to a specific source commit. There are 326,267 upstream broadcasts and 30,529 distinct selected vehicle states. Exact timetable and active-calendar joins produce 253 selected trips and 4,703 scheduled calls across seven routes. These are archived samples distributed in the agency repository's tests, not a complete daily network survey.”
+Show the full-week totals and all seven daily chart bars. The From/To lists offer only the seven dates with data. Select Blue and Apply; select direction 1 and Apply. Choose one valid day, then a departure-hour interval, applying each change. Hover a stop marker. Download CSV and show its source label. Click Reset filters. Explain that zero values remain visible and unavailable reliability is distinct from zero reliability.
 
-Say: “Arrival values are the earliest recorded STOPPED_AT timestamps. Missing detections are unknown telemetry. We cannot infer cancellations or passenger demand from this source. Unmatched stop events and implausible payloads are quarantined rather than assigned guessed schedules.”
+## 3:40–4:35 Scenario comparison
 
-Second terminal:
+Use baseline 20, proposed 15, cycle 60 and fleet 4. Compare: required fleet is ceil(60/15)=4, so the proposal is feasible under the assumptions. Change fleet to 3 and compare: infeasible. Explain that expected wait is a model assumption using headway variation, not measured passenger waits or a causal improvement. Show that blank or fractional vehicle values are rejected.
 
-```bash
-python -c "import json; d=json.load(open('artifacts/run_evidence.json')); print(json.dumps(d,indent=2))"
-```
+## 4:35–5:35 Verification and edge cases
 
-Point to the current engine, quality and counts; read actual evidence rather than memorising an old metric.
+Run `python -m pytest -q`. Open artifacts/browser_checks.json to show real-control and deterministic edge-state checks: routes, directions, all dates, hour ranges, reset, CSV downloads, scenario bounds, missing values, true zeros, empty charts, request errors and mobile layout. Show actual browser screenshots. A skipped Spark test is not Spark verification.
 
-## 1:30–2:25 — pipeline and substantive Spark
+## 5:35–6:15 Report and responsible use
 
-Show RUNBOOK.md diagram briefly, then execute:
+Open the regenerated project PDF. Explain source licence, exact joins, metric denominators, unknown telemetry, no cancellation labels and historical selection limits. AI assistance in implementation and documentation is disclosed. Team responsibilities are split equally in TEAM_CONTRIBUTIONS.md; every member reviews their actual contribution.
 
-```bash
-python -m mobility.pipeline --engine spark
-python -c "from pathlib import Path; print(Path('data/curated/spark_plan.txt').read_text()[:4500])"
-```
+## 6:15–6:45 Limitations and next steps
 
-Say: “We preserve raw data and check its hashes. Spark reads a typed schema, computes actual-origin lag windows within route, direction, origin stop and service day, joins the results, aggregates SQL metrics and writes route-partitioned Parquet. Shared metrics must match the Python reference before the UI snapshot is published. The dashboard does not launch Spark for every filter.”
-
-If processing takes longer than expected, show the preverified successful command output and explain the plan without waiting through installation.
-
-## 2:25–3:35 — reliability investigation
-
-Refresh browser. Point to source and engine status. Say: “Our project on-time threshold is one minute early to five minutes late. It is not an official MBTA scoring rule. Delay denominators exclude unknown calls. We show median, p90, mean, early/late share, origin headway variation, full-trip telemetry, stop coverage and unknown calls together.”
-
-Select Blue → Apply: show 51 selected scheduled trips. Select Direction 1 → Apply. Hover a map marker; point to actual stop coordinates and chart. Change the hour bounds to 8–8, Apply, then reset to 0–23 and both directions. Click Export CSV.
-
-Say: “Direction and departure-hour filters retain whole selected trips. Stop coordinates are real; we do not invent track geometry. The high early-call share is a reason to investigate archived schedule alignment and stop-detection semantics. These rankings do not establish official service performance or causation. Missing-trip rate remains unavailable because labels are absent.”
-
-## 3:35–4:35 — transparent decision rules
-
-Enter baseline 20, proposed 15, cycle 60 and fleet 4 → Compare. Say: “These are editable scenario assumptions. A 15-minute service interval with a 60-minute cycle needs ceil(60/15), or four vehicles. The selected-trip planned median headway is a separate descriptive metric, not this assumed baseline.”
-
-Change fleet to 3 → Compare. Say: “This proposal becomes infeasible with three available vehicles. Expected wait uses headway times one plus CV squared, divided by two, assuming random arrivals and unchanged variation. We did not measure passenger waits or capacities, and we do not claim that an intervention will cause these savings.”
-
-## 4:35–5:35 — verification
-
-Second terminal:
-
-```bash
-python -m pytest -q
-```
-
-Show tests/test_project.py. Say: “Synthetic fixtures give us known truth for boundary and failure tests. Separate real-source tests rebuild the sample, check exact calendar joins, trace every trusted timestamp back to an original Unix timestamp, test variable trip lengths and direction filters, and verify source-labelled exports. Seven invalid actual payloads remain unknown scheduled calls. The Spark tests run parity and Parquet checks when installed; a skipped test is not success.”
-
-Show actual CI screenshot/evidence artifact if available, clearly distinguishing that runtime from your live machine.
-
-## 5:35–6:15 — report and responsible use
-
-Open artifacts/TransitScope_Report.pdf and CHECKLIST.md. Say: “Our report includes business requirements, source licence/dictionary, architecture, data-quality evidence, formulas, evaluation, frontend, tests, operations and roadmap. We chose transparent rules rather than claiming a generalisable forecast from one censored morning. Agency data remains under its source terms. AI assisted implementation and documentation, and that assistance is disclosed.”
-
-## 6:15–6:45 — limitations and close
-
-Say: “The next step is a broader aligned archive, reconciliation of excluded trip IDs and stop-detection semantics, and genuine cancellation, demand and capacity data. Our contribution is an inspectable end-to-end platform that makes source limitations visible. Team responsibilities and individual contributions will be documented truthfully, and every member should be able to explain the major modules.”
-
-## Viva practice
-
-Explain why service date belongs in the trip key; why 393 captured trips become 253 matches; why the first daily origin gap is null; why opposite directions and branch origins must not share a headway window; why seven quarantined payloads still have scheduled unknown calls; why missing GPS does not prove cancellation; why sample planned headway is not full-timetable frequency; and why a two-hour sample cannot establish real predictive accuracy.
+One historical week supports weekday/weekend exploration but not seasonal generalisation or a validated forecast. Future work needs broader aligned history, source-semantics review, cancellation reconciliation and genuine demand/capacity data. Close with the inspectable pipeline and the practical importance of keeping missing data visible.

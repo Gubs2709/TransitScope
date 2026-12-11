@@ -1,22 +1,24 @@
-# User acceptance
+# Dashboard acceptance checks
 
-Automated browser scenarios and five screenshots passed in GitHub Actions run 48085338944. All 18 tests and the full Spark/HTTP path also passed. Manual team acceptance and instructor sign-off are separate.
+Latest automatic results are stored in artifacts/browser_checks.json, tests.xml and execution evidence. Actual Chromium screenshots accompany those results. Manual team and instructor acceptance are separate.
 
-Automatic tests exercise transformations, raw failure recovery, direct source timestamp traceability, rules and pipeline-to-handler integration. Missing PySpark causes explicit skips. Browser/network checks require a socket-enabled runtime; CI is configured to run them. Actual user sign-off is still a team action.
+| Scenario | Expected result |
+|---|---|
+| Initial full week | Eight routes, seven daily chart bars, 13 KPI cards and totals matching the API |
+| Date selectors | Exactly 8–14 May 2023; no other dates can be selected |
+| Date validation | Reversed, malformed, repeated and unavailable dates return readable errors; API/export reject invalid ranges |
+| Routes and directions | Every route and each direction filters successfully; Reset restores full totals |
+| Departure hours | Complete selected trips remain together; after-midnight service hours are exposed when present |
+| CSV export | Real download with source attribution; unapplied edits disable export |
+| Empty selection | Visible zero trips, unavailable reliability, explained empty charts/map/table |
+| Measured zero | 0%, 0 seconds and zero CV remain visible, not replaced by missing-value text |
+| Missing values | Unavailable without stray percent/time suffixes; cancellation rate never invented |
+| Scenario feasible/infeasible | 20→15 minute headway, 60-minute cycle: four vehicles feasible, three infeasible |
+| Scenario invalid inputs | Blank, non-finite, out-of-range and fractional vehicle inputs rejected |
+| Request failure/recovery | Error displayed, stale export disabled, Reset or Apply can recover |
+| Definitions | Details toggle opens and closes |
+| Mobile and keyboard | No horizontal overflow at 390px; labelled controls and visible keyboard focus |
+| Source failure | Checksum rejection preserves the last successful UI snapshot |
+| Spark | Full weekly parity, saved plan and partitioned Parquet after successful run |
 
-| Scenario | Steps | Expected |
-|---|---|---|
-| Overview | Run pipeline/server; open dashboard | Historical MBTA attribution, engine/time, 253 selected trips, seven route rows, quality and limitations |
-| Route drill-down | Select Blue; Apply | 51 sample scheduled trips; CSV retains MBTA provenance |
-| Direction | Select direction 1 | Selected Blue trip count below 51; no opposite-direction rows |
-| Departure-hour drill-down | Set hours 8–8 or 9–9 | All stops of trips departing in that hour stay together |
-| Empty state | Choose dates outside 2023-05-08 | N/A metrics/no-data chart; no invented zero reliability |
-| Feasible scenario | Baseline 20, proposed 15, cycle 60, fleet 4 | Required fleet 4; proposal feasible; assumptions displayed |
-| Infeasible scenario | Change fleet to 3 | Proposal explicitly infeasible |
-| Missing cancellation labels | Inspect card/export | Unavailable/null, never zero |
-| Input bounds | Set proposed headway 0 | Clear range error |
-| Keyboard/mobile | Tab controls and narrow viewport | Visible focus, readable layout, usable controls |
-| Failure recovery | Alter copied raw fixture; rerun | Checksum failure; old UI snapshot retained |
-| Spark evidence | Run --engine spark | Plan, parity, Parquet and engine=spark after success |
-
-Capture overview, route filter and both scenario outcomes under `artifacts/screenshots/`. `scripts/browser_check.py` automates those captures with optional Playwright. The team must inspect them and record acceptance results before submission; no planner/instructor acceptance has been invented.
+Run scripts/browser_check.py against the live local server. Deterministic browser responses cover empty, missing, zero and failed-request states; real network responses cover actual routes, dates, filters, export and scenarios. Inspect screenshots and rehearse on the presentation laptop before signing off.

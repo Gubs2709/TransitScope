@@ -15,3 +15,8 @@ artifacts/spark_plan.txt
 *.pdf:Zone.Identifier
 dist/
 data/synthetic-raw-backup/
+
+# Personal contribution reports stay on this laptop only.
+local_reports/
+data/weekly/cleaned/
+data/weekly/curated/

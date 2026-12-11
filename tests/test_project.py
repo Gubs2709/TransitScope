@@ -85,7 +85,7 @@ def test_filters_and_empty_state(dataset):
     s = dataset[1]
     filtered = select(s, {'route':['R2'], 'hour_min':['8'], 'hour_max':['9']})
     assert filtered and all(r['route_id']=='R2' and 8<=r['hour']<=9 for r in filtered)
-    assert not select(s, {'start':['2030-01-01']})
+    with pytest.raises(ValueError): select(s, {'start':['2030-01-01']})
     with pytest.raises(ValueError): select(s, {'hour_min':['12'],'hour_max':['3']})
 
 
@@ -154,12 +154,12 @@ def test_real_source_exact_join_and_calendar(real_dataset):
 
 
 def test_actual_timestamps_trace_to_original_source(real_dataset):
-    from mobility.config import DATA
+    from mobility.config import ROOT
     from mobility.io import read_csv
     from datetime import datetime
     from zoneinfo import ZoneInfo
     events={}
-    for row in read_csv(DATA/'source/mbta/vehicle_positions.csv'):
+    for row in read_csv(ROOT/'data/source/mbta/vehicle_positions.csv'):
         if row['vehicle.current_status']=='STOPPED_AT':
             key=(row['vehicle.trip.trip_id'],row['vehicle.stop_id'])
             epoch=int(row['vehicle.timestamp'])
@@ -219,7 +219,7 @@ def test_real_spark_parity(real_dataset):
 
 
 def test_bundled_raw_integrity():
-    from mobility.config import DATA
-    rows,rejected,routes,stops=validate(DATA/'raw')
+    from mobility.config import ROOT
+    rows,rejected,routes,stops=validate(ROOT/'data/raw')
     assert len(rows)==4703
     assert len(rejected)==1221

@@ -3,7 +3,7 @@ import math
 
 
 def scenario(headway_minutes=20, cycle_minutes=60, fleet=3, cv=0.2):
-    if not 2 <= headway_minutes <= 60 or not 10 <= cycle_minutes <= 180 or not 1 <= fleet <= 50 or not 0 <= cv <= 3:
+    if not all(math.isfinite(v) for v in [headway_minutes,cycle_minutes,fleet,cv]) or not 2 <= headway_minutes <= 60 or not 10 <= cycle_minutes <= 180 or not 1 <= fleet <= 50 or int(fleet) != fleet or not 0 <= cv <= 3:
         raise ValueError('Scenario parameters outside supported ranges')
     required = math.ceil(cycle_minutes/headway_minutes)
     # Renewal waiting formula assumes random arrivals and independent headways.

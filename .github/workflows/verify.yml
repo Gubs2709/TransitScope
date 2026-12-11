@@ -17,6 +17,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: python -m pip install -r requirements.txt
+      - run: python -m mobility.import_week
       - run: python -m pytest -q --junitxml=artifacts/tests.xml
       - run: python -m mobility.pipeline --engine spark
       - name: Real HTTP smoke test
@@ -28,7 +29,7 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8501/ > /tmp/dashboard.html
           curl -fsS 'http://127.0.0.1:8501/api/dashboard?route=Blue' > /tmp/dashboard.json
-          python -c "import json; d=json.load(open('/tmp/dashboard.json')); assert d['summary']['scheduled_trips']==51; assert d['engine']=='spark'"
+          python -c "import json; d=json.load(open('/tmp/dashboard.json')); assert d['summary']['scheduled_trips']>100; assert len(d['available_dates'])==7; assert d['engine']=='spark'"
       - name: Browser acceptance and real screenshots
         run: |
           python -m pip install -r requirements-ui.txt
@@ -43,7 +44,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add artifacts/TransitScope_Report.pdf artifacts/run_evidence.json artifacts/tests.xml artifacts/report_contents.json artifacts/submission_audit.json artifacts/screenshots
+          git add artifacts/TransitScope_Report.pdf artifacts/run_evidence.json artifacts/tests.xml artifacts/report_contents.json artifacts/submission_audit.json artifacts/browser_checks.json artifacts/spark_metrics.json artifacts/screenshots
+          git add -f artifacts/spark_metrics.json
           git add -f dist/TransitScope_Group3_Submission.zip
           if ! git diff --cached --quiet; then
             git commit -m "Record verified Spark and browser submission evidence"
@@ -56,5 +58,5 @@ jobs:
           path: |
             artifacts/
             dist/TransitScope_Group3_Submission.zip
-            data/curated/route_hour.csv
-            data/curated/spark_plan.txt
+            data/weekly/curated/route_hour.csv
+            data/weekly/curated/spark_plan.txt

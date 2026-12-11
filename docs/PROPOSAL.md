@@ -1,14 +1,14 @@
 # Proposal and business case
 
-**Approval status:** document prepared for instructor review; no retrospective approval is claimed. The handbook's proposal gate remains an academic action for the team. Individual role assignments are deferred as requested.
+**Approval status:** document prepared for instructor review; no retrospective approval is claimed. The handbook's proposal gate remains an academic action for the team. Responsibilities are allocated equally in TEAM_CONTRIBUTIONS.md for team review.
 
 **Named user:** a public transport operations planner. **Pain point:** schedules and vehicle logs are separate; missing telemetry and timetable mismatches can produce misleading reliability rankings. **Decision:** prioritise route/direction/time investigations and compare illustrative headway/fleet requirements.
 
 **Current workflow:** manual spreadsheet comparison of schedule and movement exports. This is a proposed user workflow, not a claim that an agency was interviewed. **Product:** a local application combining schedule, observed stop-detection proxies, quality diagnostics, filtered reliability metrics and scenario controls.
 
-**Scope:** one archived morning from the MassDOT / MBTA LAMP public repository, seven exact schedule-matching rail routes, 253 selected trips and 4,703 calls. Sources, licence, URLs, counts and limitations are in DATASET_CARD.md and the raw manifest. Original archive contains 326,267 vehicle broadcast records; deduplication reduces repeated states.
+**Scope:** seven historical service dates, 8–14 May 2023, from the public MBTA LAMP performance archive: 240,771 event rows across eight subway routes. Three applicable archived GTFS feeds provide calendar-aware exact joins. Current selected-trip and scheduled-grid counts are computed in pipeline evidence. Source files, hashes and limitations are in DATASET_CARD.md and the manifests.
 
-**Non-goals:** live tracking, production dispatch, official agency reporting, passenger-demand inference from GPS, measured cancellation counts, causal congestion claims or a validated predictive model. Two hourly partitions do not support a representative temporal model evaluation.
+**Non-goals:** live tracking, production dispatch, official agency reporting, passenger-demand inference from GPS, measured cancellation counts, causal congestion claims or a validated predictive model. One historical week does not by itself support representative model evaluation.
 
 **Business questions:**
 1. Which selected route/direction has the lowest sample on-time percentage, and what is its telemetry coverage?
@@ -28,4 +28,4 @@
 
 **Frontend sketch:** provenance/status → route/direction/date/hour filters → KPI cards → reliability table + stop-coordinate map → daily/hour charts → baseline/proposed headway/fleet scenario → quality/limitations → CSV export.
 
-**Four responsibility areas (allocation pending):** product/requirements; data engineering; analytics/decision evaluation; frontend/testing/documentation. Five teammates may share areas; no individual contributions are fabricated.
+**Responsibility allocation:** five equal 20% shares covering product/documentation, data engineering, Spark/pipeline, analytics/decision evaluation and frontend/verification. See TEAM_CONTRIBUTIONS.md for names and detailed responsibilities; members confirm actual contributions before submission.

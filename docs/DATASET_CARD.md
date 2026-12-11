@@ -2,40 +2,32 @@
 
 ## Provenance
 
-The application now uses **MassDOT / MBTA historical GTFS and GTFS-Realtime archive data**, not generated delays. The primary source is the agency's [LAMP repository](https://github.com/mbta/lamp), pinned to commit `88a4ad2bf79b23b1f951eb9921f91edd16937758`. Exact file URLs and Git blob checksums are in `data/source/mbta/upstream_sources.json`. Normalized raw CSV checksums are in `data/raw/manifest.json`.
+The default dataset consists of seven daily **MassDOT / MBTA LAMP subway performance exports for 8–14 May 2023**, totaling **240,771 source stop-event rows across eight routes**. Original Parquet and compact CSV exports, the published service-date index and three applicable GTFS ZIP archives are retained in `data/source/mbta_week`. Each downloaded file has a SHA256 identity in its source manifest. Files were actually downloaded and validated by GitHub Actions; they are historical data, not generated arrivals.
 
-Two archived vehicle-position partitions, dated 2023-05-08, hours 12 and 13 UTC, contain 326,267 broadcast rows. They are published in LAMP's `tests/test_files/SPRINGBOARD` archive samples; their test-distribution context and possible upstream curation are disclosed. We keep 30,529 unique rail vehicle states for that service date. Recorded vehicle timestamps span 11:42:18–13:59:56 UTC (07:42:18–09:59:56 America/New_York), including older states present in the first captured snapshot. This is not two hours of complete network observation.
+Schedules are taken from archived feeds published on 5, 10 and 12 May 2023, selected using the agency archive's date applicability ranges. The importer checks weekday calendars and add/remove exceptions separately for each service date. Captured trip IDs join exact GTFS trip/stop IDs only. Added or unmatched event rows remain in a source quarantine; no guessed timetable is assigned. Current matched trips, grid size and exclusions are recorded per date in `data/weekly/raw/source_provenance.json`.
 
-Of 393 captured trip IDs, 253 match the archived GTFS tables and active service calendar exactly. These selected trips cover seven routes, 221 scheduled stops and 4,703 scheduled stop calls. Red Line records do not match this particular static version and are excluded/quarantined; no substitute timetable is invented. Route totals describe selected trips only, not all service scheduled on that date.
-
-GTFS static routes/stops/trips/stop_times/calendar/calendar_dates use archived version key 1682375024. Coordinates are WGS84 EPSG:4326; timestamps are interpreted in America/New_York. Original Unix seconds remain in the source vehicle export. Normalized observation times are local ISO wall times on a date without a DST transition. The parser supports GTFS times beyond 24:00 as service-day offsets.
-
-Data provider attribution: **MassDOT / MBTA**. Independent student application; no endorsement, affiliation, logos or agency branding. Data is subject to the [MassDOT Developers License Agreement](https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf). Data is not relicensed as MIT or CC0. The repository software licence is retained separately in `data/source/mbta/LICENSE.lamp.txt`.
+Sources: https://performancedata.mbta.com/ and https://github.com/mbta/lamp/blob/main/Data_Dictionary.md. Source licence: https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf. Provider: MassDOT / MBTA; independent student application, no endorsement or affiliation. Agency data remains under its original terms. The legacy raw-position-only morning sample is retained separately for regression tests and is not the dashboard's default.
 
 ## Fields
 
-| Input | Key fields and interpretation |
+| Input | Fields and interpretation |
 |---|---|
-| vehicle_positions.csv | vehicle.current_status/current_stop_sequence/stop_id/timestamp; vehicle.trip.direction_id/route_id/start_date/start_time/trip_id. Selected original feed fields; repeated identical vehicle states deduplicated across snapshots. |
-| routes.csv / routes.txt | Original route_id, agency_id, names, mode and additional GTFS metadata. Seven matching routes after normalization. |
-| stops.csv / stops.txt | Original stop_id/name/latitude/longitude/parent station and metadata. No invented coordinates. |
-| trips.csv / trips.txt | trip_id, route_id, service_id, direction_id, headsign, block and other original GTFS fields. |
-| stop_times.csv / stop_times.txt | trip_id, stop_id, arrival/departure HH:MM:SS, source stop_sequence and other GTFS metadata. |
-| calendar and calendar_dates | Weekday/date bounds with add/remove exceptions; only active services included. |
-| observations.csv | service_date/trip_id/stop_id, earliest STOPPED_AT local timestamp, observed/unknown status, source provenance. |
-| Cleaned additions | Route/direction, normalized stop rank, original sequence, expected trip stop count, scheduled timestamp/seconds, origin departure hour, delay seconds, stop metadata, quality flag, origin actual/planned headways. |
+| Daily event CSV / original Parquet | service_date, route_id, direction_id, trip_id, stop_id, stop_sequence, start_time, stop_timestamp, scheduled_arrival_time and scheduled_departure_time |
+| stop_timestamp | Agency stop event Unix seconds; can use a TripUpdate fallback when a VehiclePosition stop detection is unavailable |
+| Archived GTFS ZIP | Original routes, stops, trips, stop_times and service calendars/exceptions |
+| Normalized trips and stop_times | Exact source identifiers with service-date-prefixed trip IDs to prevent schedule collisions across dates/versions |
+| observations.csv | Service date, scoped trip ID, original stop ID, earliest non-null event time in local ISO format, observed/unknown status and weekly source provenance |
+| Cleaned additions | Route/direction, normalized stop rank, original stop sequence, expected stop count, scheduled timestamp/seconds, origin hour, delay, coordinates, quality flag and origin actual/planned gaps |
 
-IDs are strings; coordinate ranges and nondecreasing stop sequences are validated. The restricted importer requires unique trip-stop keys and does not support repeated-stop loop trips. It fails explicitly if required static metadata is missing.
+Coordinates use WGS84 EPSG:4326. All comparisons use America/New_York, while source epoch timestamps remain available for tracing. GTFS times beyond 24:00 retain their service-day offsets. The week has no daylight-saving transition. Repeated-stop loop schedules fail explicitly rather than receiving ambiguous joins.
 
 ## Ingestion
 
-No arrival timestamp is generated. The adapter selects the earliest recorded `STOPPED_AT` timestamp per service date/trip/stop. This is an AVL stop-detection proxy, not a predicted future arrival or a guaranteed door-open time. First detection can occur after arrival when a capture begins mid-dwell; observations are interval-censored by the archive window.
+The adapter verifies every source checksum before building a complete scheduled-stop grid for captured, exact-matching, calendar-active trips. It applies the correct archived schedule to each date. Repeated trip/stop events use the earliest non-null agency stop timestamp; duplicate source counts remain in provenance. Unknown telemetry is retained as a scheduled call without an invented delay. Unmatched source rows are recorded separately and do not inflate the scheduled grid.
 
-Source vehicle states join the matching archived schedule, and the service calendar is checked for 8 May 2023. A scheduled-call grid is built only for selected captured trips with exact schedule matches. Absent detections become unknown telemetry. The source has no reliable cancellation labels, so missed-trip rate is unavailable; missing records are never called cancelled.
+Normalized raw files are staged and renamed only after the import succeeds. Their manifest records fresh hashes, dates and expected grid size. Validation checks uniqueness, ordered schedules, relationships, coordinates and status/timestamp consistency. Arrival payloads outside -3,600 to +14,400 seconds are quarantined while the scheduled call stays unknown. The rule may exclude a genuine extreme disruption and requires interpretation; it is not proof that the underlying source is erroneous.
 
-The normalized observation file has 5,917 rows: a 4,703-call grid plus 1,214 unmatched detected stop events. Validation quarantines those unmatched events. Seven additional arrival payloads outside -3,600 to +14,400 seconds are quarantined; their scheduled calls remain in the clean grid as unknown with a quality flag. Thus 1,221 quarantined payloads overlap the grid in seven repaired cases. Accepted/cleaned grid count is 4,703, with 2,927 valid observed calls. This distinction prevents denominator loss and explains why counts are not simply additive.
-
-Raw inputs are immutable after import and protected by SHA256. Source exports and original upstream Git blob identities are retained for audit. `scripts/fetch_mbta.py` can reacquire the pinned files with optional PyArrow; offline operation needs no download. No weather, events, passenger counts or synthetic enrichments are supplied. The synthetic generator is retained exclusively for isolated tests and optional demonstrations.
+Source event counts, unmatched source rows, scheduled-grid rows and invalid arrival payloads have different denominators. Their totals must not be added as if they were disjoint categories. The dashboard quality panel and execution evidence show current values. Synthetic fixtures are isolated to tests. No weather, passenger counts or artificial delay enrichment is mixed into the weekly dataset.
 
 ## KPIs
 
@@ -52,8 +44,9 @@ Raw inputs are immutable after import and protected by SHA256. Source exports an
 | Sample scheduled trips | Selected matching scheduled origin records. Service supply proxy only; no passenger demand estimate. |
 | Missed-trip % | Unavailable because cancellation labels are absent. Never reported as zero. |
 
+
 ## Limitations
 
-The sample covers one morning and selected rail trips, not a representative city or daily network survey. Static-version mismatches exclude 140 captured trip IDs. The schedule alignment audit has a high early-call fraction; inspect schedule version and feed semantics before drawing operational conclusions. The earliest available detection may be censored, and repeated observations are not independent passengers or trips. No causal congestion conclusion follows from delay clusters.
+One historical week includes weekdays and a weekend but cannot establish seasonal or network-wide performance. The agency has already processed these events; fallback arrival semantics and added trips can differ from raw vehicle detections. Exact matching excludes unplanned or unmatched service. Missing events cannot prove cancellations, and sampled origins do not represent the full timetable's supply. Negative delays require scrutiny of schedule alignment and source semantics.
 
-Maps show actual stop coordinates only; no track/road geometry is invented. Directions and different origins are kept separate when computing headways. Route summaries still pool selected directions unless the user filters them. No population coverage, passenger counts, validated forecast, cancellation rate or ROI is inferred. Fleet/headway scenarios are assumptions, clearly separated from observed schedule/position data. An agency-wide performance study requires broader aligned archives and telemetry reconciliation.
+Maps show real stop coordinates without invented track geometry. Direction and origin stop are separated in headway windows. Filtered metrics describe selected trips and are not official MBTA KPI reports. Scenarios assume cycle time, headway and unchanged variation; no causal improvement, passenger demand, measured wait savings or predictive accuracy is claimed.
