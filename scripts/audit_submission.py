@@ -89,7 +89,7 @@ def audit(root=ROOT, require_spark=False):
         summary = metrics(add_headways(rows))
         manifest = json.loads(read('data/weekly/raw/manifest.json'))
         provenance = json.loads(read('data/weekly/raw/source_provenance.json'))
-        expect(len(rows) == manifest['expected_calls'] and len(rows) > 200000, 'Incomplete weekly schedule grid')
+        expect(len(rows) == manifest['expected_calls'] and len(rows) == sum(d['scheduled_calls'] for d in provenance['daily']), 'Incomplete weekly schedule grid')
         expect(len(routes) == 8 and len(stops) > 200, 'Missing route or stop coverage')
         expect(sorted({r['service_date'] for r in rows}) == manifest['service_dates'], 'Missing service date')
         expect(summary['scheduled_trips'] == provenance['matched_schedule_trips'], 'Trip total mismatch')

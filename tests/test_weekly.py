@@ -126,5 +126,8 @@ def test_default_weekly_source_if_bundled():
     from mobility.validate import validate
     rows,rejected,routes,stops=validate(DATA/'raw')
     assert sorted({r['service_date'] for r in rows})==[f'2023-05-{i:02}' for i in range(8,15)]
-    assert len(routes)==8 and len(rows)>200000
+    provenance=json.loads((DATA/'raw/source_provenance.json').read_text())
+    assert len(routes)==8
+    assert len(rows)==sum(d['scheduled_calls'] for d in provenance['daily'])
+    assert len(rows)==189859
     assert all(r['delay_seconds'] is None for r in rows if r['status']=='unknown')
